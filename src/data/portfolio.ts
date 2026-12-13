@@ -34,22 +34,22 @@ export const SYD_PROFILE = {
   instagramUrl: 'https://www.instagram.com/sydx.dj/',
   instagramReelsUrl: 'https://www.instagram.com/sydx.dj/reels/',
   taglineLeft: 'AFRO, TECHNO & BOLLYWOOD DJ',
-  taglineRight: '[ SPEC: AFRO // TECHNO // LIVE SETS ]',
+  taglineRight: 'AFRO // TECHNO // LIVE SETS',
   heroBullets: [
-    'Afro-house grooves, hypnotic techno & custom Bollywood club flips.',
-    'Resident & touring bookings // Clubs, Festivals & Private Events.',
+    'Afro-house grooves, hypnotic techno & custom club flips.',
+    'Clubs, festivals & private bookings worldwide.',
   ],
   introHeadline:
-    'Rooted in high-energy crossover club culture, SYD blends Afro-house grooves, hypnotic techno, and custom Bollywood flips built for peak-hour dancefloors.',
+    'Afro grooves, hypnotic techno, and peak-hour club flips—built to move the room.',
   introBody:
-    'Every transition is engineered around harmonic phrasing, driving percussive tension, and crowd-reading precision—moving effortlessly from sunset Afro grooves to relentless late-night techno and peak club anthems.',
+    'High-tension transitions, custom edits, and non-stop energy from open to close.',
   genres: ['Afro House', 'Techno', 'Melodic Techno', 'Bollytech', 'Open Format'],
   equipment: ['Pioneer CDJ-3000', 'DJM-A9', 'Rekordbox', 'Ableton Live'],
   contact: {
-    whatsappNumber: '', // Add digits with country code, e.g. '919876543210'
-    whatsappDisplay: '+91 [Add WhatsApp Number]',
-    email: '', // Add booking email, e.g. 'bookings@sydxdj.com'
-    emailDisplay: '[Add Booking Email]',
+    whatsappNumber: '919942389941',
+    whatsappDisplay: '+91 99423 89941',
+    email: 'vkworks.io@gmail.com',
+    emailDisplay: 'vkworks.io@gmail.com',
     location: 'India // Available Worldwide',
     bookingNote: 'Available for Clubs, College Fests, Destination Weddings & Private Events.',
   },

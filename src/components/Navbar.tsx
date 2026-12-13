@@ -41,7 +41,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
     <>
       <header className="site-header">
         <div className="clock-readout">
-          {offsetLabel} // LOCAL {timeString}
+          {offsetLabel} // {timeString}
         </div>
 
         <button
