@@ -37,34 +37,25 @@ export function ContactBookingPage() {
           </div>
         </div>
 
-        <div id="setup" className="compact-flx4-card">
-          <div className="compact-flx4-top">
-            <span className="section-label">LIVE RIG</span>
-            <span className="compact-flx4-name">Pioneer DDJ-FLX4</span>
-          </div>
-
-          <div className="compact-flx4-viewer">
-            <ModelViewer
-              url="./media/flx4/ddj-flx4.glb"
-              width="100%"
-              height="100%"
-              environment="none"
-              exposure={1.1}
-              autoRotate
-              autoRotateSpeed={0.35}
-              dragRotate
-              turntable
-              zoom={false}
-              hoverTilt={0.08}
-              float={0.18}
-              shadow={false}
-              fit={0.88}
-              startAngle={-28}
-              tilt={22}
-            />
-          </div>
-
-          <div className="compact-flx4-hint">Drag to spin 3D deck · Double-tap to reset</div>
+        <div className="mini-flx4-wrap" aria-label="Pioneer DDJ-FLX4 3D preview">
+          <ModelViewer
+            url="./media/flx4/ddj-flx4.glb"
+            width="100%"
+            height="100%"
+            environment="none"
+            exposure={1.1}
+            autoRotate
+            autoRotateSpeed={0.35}
+            dragRotate
+            turntable
+            zoom={false}
+            hoverTilt={0.08}
+            float={0.18}
+            shadow={false}
+            fit={0.85}
+            startAngle={-28}
+            tilt={22}
+          />
         </div>
       </div>
 

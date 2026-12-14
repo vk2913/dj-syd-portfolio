@@ -767,43 +767,19 @@ img {
   max-width: 480px;
 }
 
-.compact-flx4-card {
-  padding: 16px;
-  min-width: 0;
-  max-width: 100%;
-  border-radius: 16px;
-  background: radial-gradient(circle at 50% 55%, rgba(255, 89, 0, 0.14), rgba(10, 10, 12, 0.95) 70%);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.compact-flx4-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.compact-flx4-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.compact-flx4-viewer {
+.mini-flx4-wrap {
   width: 100%;
-  height: clamp(210px, 24vw, 270px);
-  border-radius: 12px;
-  overflow: hidden;
+  max-width: 280px;
+  height: clamp(145px, 16vw, 185px);
+  justify-self: end;
+  min-width: 0;
 }
 
-.compact-flx4-hint {
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--text-muted);
+@media (max-width: 1024px) {
+  .mini-flx4-wrap {
+    justify-self: start;
+    max-width: 240px;
+  }
 }
 
 .equipment-pills {
