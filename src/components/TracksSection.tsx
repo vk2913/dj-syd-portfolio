@@ -105,12 +105,13 @@ export function TracksSection() {
             preset="liquid"
             intro="rise"
             fit="square"
-            cardHeight={0.54}
+            cardHeight={0.48}
             gap={14}
             radius={14}
             squeeze={0.2}
             focusOnClick={false}
             captions
+            activeIndex={selectedIndex}
             onChange={(index) => setSelectedIndex(index)}
             onSelect={(index, item) => {
               setSelectedIndex(index);

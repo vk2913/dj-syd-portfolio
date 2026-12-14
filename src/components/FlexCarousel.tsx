@@ -41,6 +41,7 @@ export interface FlexCarouselProps<T extends FlexCarouselItem = FlexCarouselItem
   captureWheel?: boolean;
   onChange?: (index: number, item: T) => void;
   onSelect?: (index: number, item: T) => void;
+  activeIndex?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -308,6 +309,7 @@ export function FlexCarousel<T extends FlexCarouselItem>({
   captureWheel = true,
   onChange,
   onSelect,
+  activeIndex: controlledIndex,
   className = '',
   style,
 }: FlexCarouselProps<T>) {
@@ -335,7 +337,7 @@ export function FlexCarousel<T extends FlexCarouselItem>({
     captureWheel: boolean;
   } | null>(null);
   const itemsRef = useRef<T[]>(items);
-  const engineRef = useRef<{ wake: () => void; setItems: (next: T[]) => void } | null>(null);
+  const engineRef = useRef<{ wake: () => void; setItems: (next: T[]) => void; goToIndex: (i: number) => void } | null>(null);
   const callbacksRef = useRef<{ onChange?: (i: number, item: T) => void; onSelect?: (i: number, item: T) => void }>({
     onChange,
     onSelect,
@@ -382,6 +384,12 @@ export function FlexCarousel<T extends FlexCarouselItem>({
   useEffect(() => {
     engineRef.current?.setItems(itemsRef.current);
   }, [itemsKey]);
+
+  useEffect(() => {
+    if (typeof controlledIndex === 'number') {
+      engineRef.current?.goToIndex(controlledIndex);
+    }
+  }, [controlledIndex]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -1264,6 +1272,13 @@ export function FlexCarousel<T extends FlexCarouselItem>({
         start();
       },
       setItems,
+      goToIndex: (idx: number) => {
+        const s = settingsRef.current;
+        if (!s || !slots.length || idx === activeIndex) return;
+        skipIntro();
+        closeFocus();
+        goTo(metrics(s), idx);
+      },
     };
 
     resize();
