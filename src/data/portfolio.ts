@@ -66,22 +66,31 @@ export function getWhatsAppBookingUrl(): string {
 
 export const MY_TRACKS: TrackCardItem[] = [
   {
-    id: 'maniac-saki-saki',
+    id: 'yeh-dil-deewana',
     src: './media/tracks/syd-track-1.jpg',
+    alt: 'DJ SYD Yeh Dil Deewana Extended Remix cover',
+    title: 'Yeh Dil Deewana (Extended Remix)',
+    subtitle: 'Afro · Techno · 03:08',
+    audioSrc: './media/tracks/yeh-dil-deewana-remix.mp3',
+    durationLabel: '03:08',
+  },
+  {
+    id: 'ilahi-simulation',
+    src: './media/tracks/syd-track-2.jpg',
+    alt: 'DJ SYD Ilahi Simulation Edit cover',
+    title: 'Ilahi (Simulation Edit)',
+    subtitle: 'Melodic · Club · 00:47',
+    audioSrc: './media/tracks/ilahi-simulation-edit.mp3',
+    durationLabel: '00:47',
+  },
+  {
+    id: 'maniac-saki-saki',
+    src: './media/tracks/syd-track-3.jpg',
     alt: 'DJ SYD Maniac x Saki Saki cover',
     title: 'Maniac × Saki Saki',
     subtitle: 'Club Mashup · 01:22',
     audioSrc: './media/tracks/maniac-x-saki-saki.mp3',
     durationLabel: '01:22',
-  },
-  {
-    id: 'gehra-hua-remix',
-    src: './media/tracks/syd-track-2.jpg',
-    alt: 'DJ SYD Gehra Hua Remix cover',
-    title: 'Gehra Hua (SYD Remix)',
-    subtitle: 'Late Night Edit · 01:06',
-    audioSrc: './media/tracks/gehra-hua-remix.mp3',
-    durationLabel: '01:06',
   },
 ];
 

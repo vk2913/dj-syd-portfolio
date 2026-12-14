@@ -115,8 +115,8 @@ const FIT_ASPECT: Partial<Record<FitName, number>> = {
   square: 1,
   landscape: 4 / 3,
 };
-const TAPS = 10;
-const PIXEL_BUDGET = 3.5e6;
+const TAPS = 6;
+const PIXEL_BUDGET = 1.6e6;
 const INTRO_DURATION: Record<string, number> = {
   rise: 1.8,
   bloom: 1.4,
@@ -396,7 +396,7 @@ export function FlexCarousel<T extends FlexCarouselItem>({
     if (!container) return undefined;
 
     const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
+      dpr: Math.min(window.devicePixelRatio || 1, 1.5),
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
@@ -752,7 +752,7 @@ export function FlexCarousel<T extends FlexCarouselItem>({
     const applyResize = () => {
       width = Math.max(1, container.clientWidth);
       height = Math.max(1, container.clientHeight);
-      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+      renderer.dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(PIXEL_BUDGET / (width * height)));
       renderer.setSize(width, height);
       target.setSize(Math.max(2, Math.round(width * renderer.dpr)), Math.max(2, Math.round(height * renderer.dpr)));
       lensUniforms.tScene.value = target.texture;

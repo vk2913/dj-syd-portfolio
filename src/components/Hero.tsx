@@ -20,10 +20,7 @@ export function Hero({ onWatchReels }: HeroProps) {
       <div className="hero-headline-block">
         <h1 className="hero-title" aria-label="DJ SYD">
           <span className="hero-title__dj hero-reveal">{SYD_PROFILE.prefix}</span>
-          <span className="hero-title__name hero-reveal">
-            {SYD_PROFILE.name}
-            <span className="hero-title__reg">®</span>
-          </span>
+          <span className="hero-title__name hero-reveal">{SYD_PROFILE.name}</span>
         </h1>
 
         <div className="hero-meta-row hero-reveal">

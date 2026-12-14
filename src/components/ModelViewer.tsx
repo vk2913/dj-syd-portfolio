@@ -561,7 +561,7 @@ export function ModelViewer({
     <div ref={containerRef} className={className} style={{ position: 'relative', width, height, ...style }}>
       <Canvas
         frameloop="demand"
-        dpr={[1, 1.75]}
+        dpr={[1, 1.35]}
         camera={{ fov: FOV, position: [0, 0, 6], near: 0.01, far: 100 }}
         gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' }}
         onCreated={(state) => {

@@ -21,6 +21,10 @@ export function TracksSection() {
 
   const supportsWebGL2 = useMemo(() => {
     try {
+      const nav = navigator as { deviceMemory?: number; connection?: { saveData?: boolean } };
+      if (nav.connection?.saveData || (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2)) {
+        return false;
+      }
       const c = document.createElement('canvas');
       return Boolean(c.getContext('webgl2'));
     } catch {

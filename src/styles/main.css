@@ -943,6 +943,10 @@ img {
 }
 
 @media (max-width: 768px) {
+  .noise-overlay {
+    display: none;
+  }
+
   .statement-grid {
     grid-template-columns: 1fr;
   }

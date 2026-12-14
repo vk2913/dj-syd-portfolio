@@ -184,7 +184,7 @@ export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) 
                     className="reel-video-el"
                     playsInline
                     loop
-                    preload="metadata"
+                    preload="none"
                     muted={isMuted}
                     onEnded={() => setPlayingId((curr) => (curr === reel.id ? null : curr))}
                   />

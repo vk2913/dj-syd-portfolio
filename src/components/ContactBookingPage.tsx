@@ -1,16 +1,39 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
-import ModelViewer from './ModelViewer';
+
+const ModelViewer = lazy(() => import('./ModelViewer'));
 
 export function ContactBookingPage() {
   const whatsappUrl = getWhatsAppBookingUrl();
   const mailtoUrl = `mailto:${SYD_PROFILE.contact.email}?subject=${encodeURIComponent(
     'DJ SYD Booking Inquiry'
   )}`;
+  const rigRef = useRef<HTMLDivElement | null>(null);
+  const [show3D, setShow3D] = useState(false);
+
+  const isCoarsePointer =
+    typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+
+  useEffect(() => {
+    const el = rigRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShow3D(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="contact" className="page-section contact-page">
-      {/* Compact Intro + Small FLX4 ModelViewer Split */}
+      {/* Compact Intro + Mini Floating 3D FLX4 */}
       <div className="about-rig-grid">
         <div className="about-col">
           <span className="section-label">ABOUT</span>
@@ -37,25 +60,29 @@ export function ContactBookingPage() {
           </div>
         </div>
 
-        <div className="mini-flx4-wrap" aria-label="Pioneer DDJ-FLX4 3D preview">
-          <ModelViewer
-            url="./media/flx4/ddj-flx4.glb"
-            width="100%"
-            height="100%"
-            environment="none"
-            exposure={1.1}
-            autoRotate
-            autoRotateSpeed={0.35}
-            dragRotate
-            turntable
-            zoom={false}
-            hoverTilt={0.08}
-            float={0.18}
-            shadow={false}
-            fit={0.85}
-            startAngle={-28}
-            tilt={22}
-          />
+        <div ref={rigRef} className="mini-flx4-wrap" aria-label="Pioneer DDJ-FLX4 3D preview">
+          {show3D && (
+            <Suspense fallback={null}>
+              <ModelViewer
+                url="./media/flx4/ddj-flx4.glb"
+                width="100%"
+                height="100%"
+                environment="none"
+                exposure={1.1}
+                autoRotate
+                autoRotateSpeed={0.35}
+                dragRotate
+                turntable
+                zoom={false}
+                hoverTilt={isCoarsePointer ? 0 : 0.08}
+                float={isCoarsePointer ? 0 : 0.16}
+                shadow={false}
+                fit={0.85}
+                startAngle={-28}
+                tilt={22}
+              />
+            </Suspense>
+          )}
         </div>
       </div>
 
