@@ -41,7 +41,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three'],
+          ogl: ['ogl'],
+          r3f: ['three', '@react-three/fiber', '@react-three/drei'],
         },
       },
     },

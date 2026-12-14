@@ -12,7 +12,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
   const navItems = [
     { label: 'Home', target: 'hero' },
     { label: 'Reels', target: 'instagram-reels' },
-    { label: 'Setup', target: 'setup' },
+    { label: 'Tracks', target: 'tracks' },
     { label: 'Contact', target: 'contact' },
   ];
 

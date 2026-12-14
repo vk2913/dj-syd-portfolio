@@ -1,5 +1,6 @@
 import { ExternalLink, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
+import ModelViewer from './ModelViewer';
 
 export function ContactBookingPage() {
   const whatsappUrl = getWhatsAppBookingUrl();
@@ -9,25 +10,24 @@ export function ContactBookingPage() {
 
   return (
     <section id="contact" className="page-section contact-page">
-      <div className="intro-block">
-        <span className="section-label">ABOUT</span>
-        <h2 className="statement-headline">{SYD_PROFILE.introHeadline}</h2>
+      {/* Compact Intro + Small FLX4 ModelViewer Split */}
+      <div className="about-rig-grid">
+        <div className="about-col">
+          <span className="section-label">ABOUT</span>
+          <h2 className="statement-headline">{SYD_PROFILE.introHeadline}</h2>
+          <p className="statement-copy" style={{ marginTop: '16px' }}>
+            {SYD_PROFILE.introBody}
+          </p>
 
-        <div className="statement-grid" style={{ marginTop: '28px' }}>
-          <p className="statement-copy">{SYD_PROFILE.introBody}</p>
-
-          <div className="equipment-block">
-            <div className="equipment-title">SOUND</div>
-            <div className="equipment-pills" style={{ marginBottom: '16px' }}>
+          <div className="about-tags-wrap">
+            <div className="equipment-pills" style={{ justifyContent: 'flex-start' }}>
               {SYD_PROFILE.genres.map((genre) => (
                 <span key={genre} className="equipment-pill equipment-pill--accent">
                   {genre}
                 </span>
               ))}
             </div>
-
-            <div className="equipment-title">RIG</div>
-            <div className="equipment-pills">
+            <div className="equipment-pills" style={{ justifyContent: 'flex-start', marginTop: '8px' }}>
               {SYD_PROFILE.setupTags.map((tag) => (
                 <span key={tag} className="equipment-pill">
                   {tag}
@@ -36,8 +36,39 @@ export function ContactBookingPage() {
             </div>
           </div>
         </div>
+
+        <div id="setup" className="compact-flx4-card">
+          <div className="compact-flx4-top">
+            <span className="section-label">LIVE RIG</span>
+            <span className="compact-flx4-name">Pioneer DDJ-FLX4</span>
+          </div>
+
+          <div className="compact-flx4-viewer">
+            <ModelViewer
+              url="./media/flx4/ddj-flx4.glb"
+              width="100%"
+              height="100%"
+              environment="none"
+              exposure={1.1}
+              autoRotate
+              autoRotateSpeed={0.35}
+              dragRotate
+              turntable
+              zoom={false}
+              hoverTilt={0.08}
+              float={0.18}
+              shadow={false}
+              fit={0.88}
+              startAngle={-28}
+              tilt={22}
+            />
+          </div>
+
+          <div className="compact-flx4-hint">Drag to spin 3D deck · Double-tap to reset</div>
+        </div>
       </div>
 
+      {/* Direct Booking & Contact */}
       <div className="contact-cards-section">
         <div className="contact-cta-banner">
           <div>

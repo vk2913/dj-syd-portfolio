@@ -1,4 +1,4 @@
-import type { SpinHotspot } from '../components/SpinViewer';
+import type { FlexCarouselItem } from '../components/FlexCarousel';
 
 export interface ReelItem {
   id: string;
@@ -22,6 +22,12 @@ export interface ReelsApiResponse {
   note: string;
   updatedAt: string;
   reels: ReelItem[];
+}
+
+export interface TrackCardItem extends FlexCarouselItem {
+  id: string;
+  audioSrc: string;
+  durationLabel: string;
 }
 
 export const SYD_PROFILE = {
@@ -58,38 +64,42 @@ export function getWhatsAppBookingUrl(): string {
   return `https://wa.me/${SYD_PROFILE.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export const FLX4_HOTSPOTS: SpinHotspot[] = [
+export const MY_TRACKS: TrackCardItem[] = [
   {
-    id: 'jog-wheels',
-    label: 'Dual Jog Wheels',
-    description: 'Tight beatmatching, backspins, and live pitch control on both decks.',
-    position: [-1.63, 0.34, -0.22],
-    normal: [0, 0.85, 0.5],
-    targetAngle: -24,
+    id: 'yeh-dil-deewana',
+    src: './media/tracks/cover-2.jpg',
+    alt: 'Yeh Dil Deewana Extended Remix cover art',
+    title: 'Yeh Dil Deewana (Extended Remix)',
+    subtitle: 'Afro · Techno · 03:08',
+    audioSrc: './media/tracks/yeh-dil-deewana-remix.mp3',
+    durationLabel: '03:08',
   },
   {
-    id: 'pads',
-    label: 'Performance Pads',
-    description: '8 tactile orange pads per deck for hot cues, loops, and live mashup drops.',
-    position: [1.63, 0.28, 0.86],
-    normal: [0.2, 0.8, 0.6],
-    targetAngle: 26,
+    id: 'ilahi-simulation',
+    src: './media/tracks/cover-4.jpg',
+    alt: 'Ilahi Simulation Club Edit cover art',
+    title: 'Ilahi (Simulation Edit)',
+    subtitle: 'Melodic · Club · 00:47',
+    audioSrc: './media/tracks/ilahi-simulation-edit.mp3',
+    durationLabel: '00:47',
   },
   {
-    id: 'mixer-fx',
-    label: 'Smart Fader & Beat FX',
-    description: '3-band EQ, Sound Color FX, and synced Beat FX for seamless Afro & Techno blends.',
-    position: [0.05, 0.36, -0.15],
-    normal: [0, 0.9, 0.4],
-    targetAngle: 0,
+    id: 'maniac-saki-saki',
+    src: './media/tracks/cover-1.jpg',
+    alt: 'Maniac x Saki Saki Club Mashup cover art',
+    title: 'Maniac × Saki Saki',
+    subtitle: 'Bollytech Mashup · 01:22',
+    audioSrc: './media/tracks/maniac-x-saki-saki.mp3',
+    durationLabel: '01:22',
   },
   {
-    id: 'io-panel',
-    label: 'USB-C & Master Out',
-    description: 'Plug-and-play USB-C routing with RCA Master Out & dedicated Mic input.',
-    position: [0.35, 0.08, -1.39],
-    normal: [0, 0.15, -1],
-    targetAngle: 180,
+    id: 'gehra-hua-remix',
+    src: './media/tracks/cover-3.jpg',
+    alt: 'Gehra Hua SYD Remix cover art',
+    title: 'Gehra Hua (SYD Remix)',
+    subtitle: 'Late Night Edit · 01:06',
+    audioSrc: './media/tracks/gehra-hua-remix.mp3',
+    durationLabel: '01:06',
   },
 ];
 

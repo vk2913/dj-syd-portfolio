@@ -5,11 +5,13 @@ import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ReelsSection } from './components/ReelsSection';
-import { ContactBookingPage } from './components/ContactBookingPage';
 import { ReelItem, SYD_PROFILE } from './data/portfolio';
 
-const ControllerSection = lazy(() =>
-  import('./components/ControllerSection').then((m) => ({ default: m.ControllerSection }))
+const TracksSection = lazy(() =>
+  import('./components/TracksSection').then((m) => ({ default: m.TracksSection }))
+);
+const ContactBookingPage = lazy(() =>
+  import('./components/ContactBookingPage').then((m) => ({ default: m.ContactBookingPage }))
 );
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,7 +22,6 @@ export function App() {
   const [selectedReel, setSelectedReel] = useState<ReelItem | null>(null);
 
   useEffect(() => {
-    // Keep touch scrolling 100% native on phones/tablets; use Lenis only for mouse wheel
     const isDesktopPointer = window.matchMedia('(pointer: fine)').matches;
     let lenis: Lenis | null = null;
     let raf: ((time: number) => void) | null = null;
@@ -92,11 +93,13 @@ export function App() {
 
         <ReelsSection selectedReel={selectedReel} onSelectReel={setSelectedReel} />
 
-        <Suspense fallback={<section id="setup" className="page-section controller-section" />}>
-          <ControllerSection />
+        <Suspense fallback={<section id="tracks" className="page-section tracks-section" />}>
+          <TracksSection />
         </Suspense>
 
-        <ContactBookingPage />
+        <Suspense fallback={<section id="contact" className="page-section contact-page" />}>
+          <ContactBookingPage />
+        </Suspense>
       </main>
 
       <footer className="site-footer">
