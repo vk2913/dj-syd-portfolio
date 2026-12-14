@@ -136,17 +136,55 @@ interface SettingsState {
   reducedMotion: boolean;
 }
 
+interface StageProps {
+  object: THREE.Object3D;
+  settingsRef: React.MutableRefObject<SettingsState>;
+  visibleRef: React.MutableRefObject<boolean>;
+  ring: boolean;
+  ringColor: string;
+  onReady: () => void;
+}
+
+const TurntableRing = ({ y, radius, accent }: { y: number; radius: number; accent: string }) => {
+  const ticks = useMemo(() => {
+    const count = 64;
+    const arr: { x: number; z: number; angle: number; major: boolean }[] = [];
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2;
+      arr.push({
+        x: Math.sin(a) * radius,
+        z: Math.cos(a) * radius,
+        angle: a,
+        major: i % 8 === 0,
+      });
+    }
+    return arr;
+  }, [radius]);
+
+  return (
+    <group position={[0, y, 0]}>
+      {ticks.map((t, idx) => (
+        <mesh key={idx} position={[t.x, 0, t.z]} rotation={[0, t.angle, 0]}>
+          <boxGeometry args={[t.major ? 0.016 : 0.01, 0.006, t.major ? 0.095 : 0.05]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={t.major ? 0.55 : 0.22} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.012, radius]}>
+        <sphereGeometry args={[0.045, 16, 16]} />
+        <meshBasicMaterial color={accent} />
+      </mesh>
+    </group>
+  );
+};
+
 const Stage = ({
   object,
   settingsRef,
   visibleRef,
+  ring,
+  ringColor,
   onReady,
-}: {
-  object: THREE.Object3D;
-  settingsRef: React.MutableRefObject<SettingsState>;
-  visibleRef: React.MutableRefObject<boolean>;
-  onReady: () => void;
-}) => {
+}: StageProps) => {
   const { camera, gl, size, invalidate } = useThree();
   const placeRef = useRef<THREE.Group | null>(null);
   const floatRef = useRef<THREE.Group | null>(null);
@@ -413,6 +451,7 @@ const Stage = ({
             >
               <primitive object={object} />
             </group>
+            {ring && <TurntableRing y={-bounds.floor - 0.14} radius={bounds.radius * 1.08} accent={ringColor} />}
           </group>
         </group>
       </group>
@@ -454,6 +493,8 @@ export interface ModelViewerProps {
   float?: number;
   shadow?: boolean;
   shadowOpacity?: number;
+  ring?: boolean;
+  ringColor?: string;
   intro?: 'rise' | 'spin' | 'fade' | 'none';
   startAngle?: number;
   tilt?: number;
@@ -486,6 +527,8 @@ export function ModelViewer({
   float = 0.25,
   shadow = true,
   shadowOpacity = 0.45,
+  ring = true,
+  ringColor = '#ff5900',
   intro = 'rise',
   startAngle = -28,
   tilt = 22,
@@ -585,7 +628,14 @@ export function ModelViewer({
           {url && (
             <Model url={url}>
               {(object) => (
-                <Stage object={object} settingsRef={settingsRef} visibleRef={visibleRef} onReady={handleReady} />
+                <Stage
+                  object={object}
+                  settingsRef={settingsRef}
+                  visibleRef={visibleRef}
+                  ring={ring}
+                  ringColor={ringColor}
+                  onReady={handleReady}
+                />
               )}
             </Model>
           )}

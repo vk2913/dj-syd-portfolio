@@ -2,18 +2,18 @@
 
 export const DEFAULT_REELS = [
   {
-    id: 'Dgsg4tZPtT3',
-    shortcode: 'Dgsg4tZPtT3',
-    permalink: 'https://www.instagram.com/sydx.dj/reel/Dgsg4tZPtT3/',
-    embedUrl: 'https://www.instagram.com/reel/Dgsg4tZPtT3/embed/',
-    title: 'Perfect × O Rangrez',
-    audioTitle: 'Perfect x O Rangrez (Wedding Mashup)',
+    id: 'DfuATCZTRo2',
+    shortcode: 'DfuATCZTRo2',
+    permalink: 'https://www.instagram.com/sydx.dj/reel/DfuATCZTRo2/',
+    embedUrl: 'https://www.instagram.com/reel/DfuATCZTRo2/embed/',
+    title: 'O Meri Laila × Dilruba Dilnasheen',
+    audioTitle: 'O Meri Laila x Dilruba Dilnasheen',
     caption:
-      'Who came to your mind when you imagined this? Ed Sheeran × Shreya Ghoshal — soulful Hindi-English wedding mashup.',
-    timestamp: '2026-12-08T17:17:50.000Z',
-    views: '1,508',
-    thumbnailUrl: './media/reels/Dgsg4tZPtT3.jpg',
-    videoUrl: './media/reels/Dgsg4tZPtT3.mp4',
+      'Laila Majnu × Dil Se mashup — melodic transition engineered for peak-night singalong sets.',
+    timestamp: '2026-11-15T06:20:16.000Z',
+    views: '3,731',
+    thumbnailUrl: './media/reels/DfuATCZTRo2.jpg',
+    videoUrl: './media/reels/DfuATCZTRo2.mp4',
     source: 'snapshot',
   },
   {
@@ -32,21 +32,6 @@ export const DEFAULT_REELS = [
     source: 'snapshot',
   },
   {
-    id: 'DfuATCZTRo2',
-    shortcode: 'DfuATCZTRo2',
-    permalink: 'https://www.instagram.com/sydx.dj/reel/DfuATCZTRo2/',
-    embedUrl: 'https://www.instagram.com/reel/DfuATCZTRo2/embed/',
-    title: 'O Meri Laila × Dilruba Dilnasheen',
-    audioTitle: 'O Meri Laila x Dilruba Dilnasheen',
-    caption:
-      'Laila Majnu × Dil Se mashup — melodic transition engineered for peak-night singalong sets.',
-    timestamp: '2026-11-15T06:20:16.000Z',
-    views: '3,731',
-    thumbnailUrl: './media/reels/DfuATCZTRo2.jpg',
-    videoUrl: './media/reels/DfuATCZTRo2.mp4',
-    source: 'snapshot',
-  },
-  {
     id: 'DfUNwkMTKYl',
     shortcode: 'DfUNwkMTKYl',
     permalink: 'https://www.instagram.com/sydx.dj/reel/DfUNwkMTKYl/',
@@ -59,6 +44,21 @@ export const DEFAULT_REELS = [
     views: '1,782',
     thumbnailUrl: './media/reels/DfUNwkMTKYl.jpg',
     videoUrl: './media/reels/DfUNwkMTKYl.mp4',
+    source: 'snapshot',
+  },
+  {
+    id: 'Dgsg4tZPtT3',
+    shortcode: 'Dgsg4tZPtT3',
+    permalink: 'https://www.instagram.com/sydx.dj/reel/Dgsg4tZPtT3/',
+    embedUrl: 'https://www.instagram.com/reel/Dgsg4tZPtT3/embed/',
+    title: 'Perfect × O Rangrez',
+    audioTitle: 'Perfect x O Rangrez (Wedding Mashup)',
+    caption:
+      'Who came to your mind when you imagined this? Ed Sheeran × Shreya Ghoshal — soulful Hindi-English wedding mashup.',
+    timestamp: '2026-12-08T17:17:50.000Z',
+    views: '1,508',
+    thumbnailUrl: './media/reels/Dgsg4tZPtT3.jpg',
+    videoUrl: './media/reels/Dgsg4tZPtT3.mp4',
     source: 'snapshot',
   },
 ];

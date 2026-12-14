@@ -50,8 +50,18 @@ function normalizeDirectFeed(raw: unknown): ReelItem[] {
     .slice(0, 12);
 }
 
+function parseViewsCount(views?: string): number {
+  if (!views) return 0;
+  const num = Number(String(views).replace(/[^0-9]/g, ''));
+  return Number.isFinite(num) ? num : 0;
+}
+
+function sortReelsByViews(list: ReelItem[]): ReelItem[] {
+  return [...list].sort((a, b) => parseViewsCount(b.views) - parseViewsCount(a.views));
+}
+
 export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) {
-  const [reels, setReels] = useState<ReelItem[]>(DEFAULT_REELS);
+  const [reels, setReels] = useState<ReelItem[]>(() => sortReelsByViews(DEFAULT_REELS));
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [mutedMap, setMutedMap] = useState<Record<string, boolean>>({});
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
@@ -66,7 +76,7 @@ export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) 
           const res = await fetch(envFeed);
           if (res.ok) {
             const parsed = normalizeDirectFeed(await res.json());
-            if (active && parsed.length > 0) setReels(parsed);
+            if (active && parsed.length > 0) setReels(sortReelsByViews(parsed));
             return;
           }
         } catch {
@@ -80,7 +90,7 @@ export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) 
         if (res.ok && ct.includes('application/json')) {
           const data = (await res.json()) as ReelsApiResponse;
           if (active && Array.isArray(data.reels) && data.reels.length > 0) {
-            setReels(data.reels);
+            setReels(sortReelsByViews(data.reels));
           }
         }
       } catch {

@@ -68,18 +68,21 @@ export function ContactBookingPage() {
                 width="100%"
                 height="100%"
                 environment="none"
-                exposure={1.1}
+                exposure={1.15}
                 autoRotate
-                autoRotateSpeed={0.35}
+                autoRotateSpeed={0.55}
+                autoRotateDelay={1.8}
                 dragRotate
                 turntable
+                ring
+                ringColor="#ff5900"
                 zoom={false}
                 hoverTilt={isCoarsePointer ? 0 : 0.08}
-                float={isCoarsePointer ? 0 : 0.16}
+                float={isCoarsePointer ? 0 : 0.14}
                 shadow={false}
-                fit={0.85}
+                fit={0.78}
                 startAngle={-28}
-                tilt={22}
+                tilt={24}
               />
             </Suspense>
           )}

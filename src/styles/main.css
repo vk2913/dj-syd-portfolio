@@ -777,8 +777,10 @@ img {
 
 @media (max-width: 1024px) {
   .mini-flx4-wrap {
-    justify-self: start;
-    max-width: 240px;
+    justify-self: center;
+    margin-inline: auto;
+    max-width: 260px;
+    height: 170px;
   }
 }
 
@@ -981,7 +983,7 @@ img {
   }
 
   .hero-portrait {
-    object-position: 60% 24%;
+    object-position: 50% 22%;
   }
 
   .hero-cta-group {
