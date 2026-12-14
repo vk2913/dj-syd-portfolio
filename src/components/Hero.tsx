@@ -1,17 +1,17 @@
-import { SYD_PROFILE } from '../data/portfolio';
+import { MessageCircle } from 'lucide-react';
+import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
 
 interface HeroProps {
   onWatchReels: () => void;
-  onBookNow: () => void;
 }
 
-export function Hero({ onWatchReels, onBookNow }: HeroProps) {
+export function Hero({ onWatchReels }: HeroProps) {
   return (
     <section id="hero" className="hero-section">
       <div className="hero-bg-wrap">
         <img
           src="./media/syd-hero.jpg"
-          alt="DJ SYD studio portrait with amber light trails"
+          alt="DJ SYD studio portrait"
           className="hero-portrait"
         />
       </div>
@@ -33,27 +33,25 @@ export function Hero({ onWatchReels, onBookNow }: HeroProps) {
       </div>
 
       <div className="hero-bottom-row hero-reveal">
-        <ul className="hero-bullets">
-          {SYD_PROFILE.heroBullets.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
+        <p className="hero-summary">{SYD_PROFILE.heroSummary}</p>
 
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        <div className="hero-cta-group">
           <button
             type="button"
             className="pill-btn pill-btn--ghost"
             onClick={onWatchReels}
           >
-            Instagram &amp; Reels
+            Watch Reels
           </button>
-          <button
-            type="button"
+          <a
+            href={getWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noreferrer"
             className="pill-btn pill-btn--light"
-            onClick={onBookNow}
           >
-            Intro &amp; Booking
-          </button>
+            <MessageCircle size={15} />
+            Book on WhatsApp
+          </a>
         </div>
       </div>
     </section>

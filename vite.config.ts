@@ -37,4 +37,13 @@ function instagramReelsApiPlugin() {
 export default defineConfig({
   base: './',
   plugins: [react(), instagramReelsApiPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ['three'],
+        },
+      },
+    },
+  },
 });

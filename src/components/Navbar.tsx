@@ -1,35 +1,19 @@
-import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { useState } from 'react';
+import { MessageCircle, X } from 'lucide-react';
+import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
 
 interface NavbarProps {
   onNavigate: (id: string) => void;
 }
 
-function formatGmtOffset(date: Date): string {
-  const offsetMin = -date.getTimezoneOffset();
-  const sign = offsetMin >= 0 ? '+' : '-';
-  const abs = Math.abs(offsetMin);
-  const hrs = Math.floor(abs / 60);
-  const mins = abs % 60;
-  return mins === 0 ? `GMT${sign}${hrs}` : `GMT${sign}${hrs}:${String(mins).padStart(2, '0')}`;
-}
-
 export function Navbar({ onNavigate }: NavbarProps) {
-  const [now, setNow] = useState(() => new Date());
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const timeString = now.toLocaleTimeString('en-GB', { hour12: false });
-  const offsetLabel = formatGmtOffset(now);
-
   const navItems = [
-    { idx: '01', label: 'DJ SYD // Hero', target: 'hero' },
-    { idx: '02', label: 'Instagram & Reels', target: 'instagram-reels' },
-    { idx: '03', label: 'Intro & Bookings', target: 'intro-booking' },
+    { label: 'Home', target: 'hero' },
+    { label: 'Reels', target: 'instagram-reels' },
+    { label: 'Setup', target: 'setup' },
+    { label: 'Contact', target: 'contact' },
   ];
 
   const handleLinkClick = (target: string) => {
@@ -40,9 +24,13 @@ export function Navbar({ onNavigate }: NavbarProps) {
   return (
     <>
       <header className="site-header">
-        <div className="clock-readout">
-          {offsetLabel} // {timeString}
-        </div>
+        <button
+          type="button"
+          className="brand-wordmark"
+          onClick={() => onNavigate('hero')}
+        >
+          {SYD_PROFILE.prefix} {SYD_PROFILE.name}
+        </button>
 
         <button
           type="button"
@@ -61,20 +49,22 @@ export function Navbar({ onNavigate }: NavbarProps) {
         </button>
 
         <div className="header-actions">
-          <button
-            type="button"
+          <a
+            href={getWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noreferrer"
             className="pill-btn pill-btn--light"
-            onClick={() => onNavigate('intro-booking')}
           >
-            Book DJ SYD
-          </button>
+            <MessageCircle size={14} />
+            Book Now
+          </a>
         </div>
       </header>
 
       {menuOpen && (
         <div className="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="clock-readout">@SYDX.DJ // 3-PAGE PORTFOLIO</span>
+            <span className="brand-wordmark">@{SYD_PROFILE.handle}</span>
             <button
               type="button"
               className="pill-btn pill-btn--ghost"
@@ -94,7 +84,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
                 className="nav-drawer__link"
                 onClick={() => handleLinkClick(item.target)}
               >
-                <span className="nav-drawer__idx">{item.idx}</span>
                 <span>{item.label}</span>
               </button>
             ))}
@@ -106,13 +95,19 @@ export function Navbar({ onNavigate }: NavbarProps) {
               justifyContent: 'space-between',
               flexWrap: 'wrap',
               gap: '12px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
+              fontSize: '13px',
               color: 'var(--text-muted)',
             }}
           >
-            <span>INSTAGRAM // @SYDX.DJ</span>
-            <span>AFRO • TECHNO • BOLLYTECH • OPEN FORMAT</span>
+            <span>Afro · Techno · Bollywood</span>
+            <a
+              href={getWhatsAppBookingUrl()}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: 'var(--accent-bright)', fontWeight: 500 }}
+            >
+              Book on WhatsApp →
+            </a>
           </div>
         </div>
       )}
