@@ -1,6 +1,7 @@
 import { MessageCircle, Pause, Play } from 'lucide-react';
 import { getWhatsAppBookingUrl, MY_TRACKS, SYD_PROFILE } from '../data/portfolio';
 import { AudioDeckController } from '../hooks/useAudioDeck';
+import { HeroGrainAtmosphere } from './HeroGrainAtmosphere';
 
 interface HeroProps {
   onWatchReels: () => void;
@@ -13,10 +14,14 @@ export function Hero({ onWatchReels, deck }: HeroProps) {
 
   return (
     <section id="hero" className="hero-section">
+      <HeroGrainAtmosphere />
+
       <div className="hero-bg-wrap">
         <img
           src="./media/syd-hero.jpg"
           alt="DJ SYD studio portrait"
+          width={1344}
+          height={756}
           className="hero-portrait"
           loading="eager"
           decoding="async"
@@ -59,7 +64,7 @@ export function Hero({ onWatchReels, deck }: HeroProps) {
           <a
             href={getWhatsAppBookingUrl()}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="pill-btn pill-btn--light"
           >
             <MessageCircle size={15} />

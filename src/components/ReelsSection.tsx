@@ -18,88 +18,34 @@ interface ReelsSectionProps {
   onWillPlayReel?: () => void;
 }
 
-function normalizeDirectFeed(raw: unknown): ReelItem[] {
-  const obj = raw as { posts?: unknown[]; data?: unknown[] };
-  const items = Array.isArray(raw) ? raw : Array.isArray(obj?.posts) ? obj.posts : Array.isArray(obj?.data) ? obj.data : [];
-  return items
-    .map((entry) => entry as Record<string, unknown>)
-    .filter((item) => {
-      const type = String(item.media_type || item.mediaType || item.type || '').toUpperCase();
-      const permalink = String(item.permalink || item.url || '');
-      return type === 'VIDEO' || type === 'REELS' || permalink.includes('/reel/');
-    })
-    .map((item) => {
-      const permalink = String(item.permalink || item.url || '');
-      const match = permalink.match(/\/reel\/([^/?#]+)/i);
-      const shortcode = match ? match[1] : String(item.id || '');
-      const caption = String(item.caption || item.prunedCaption || '');
-      const firstLine = caption.split('\n')[0]?.replace(/#\S+/g, '').trim() || 'DJ SYD Reel';
-      return {
-        id: String(item.id || shortcode),
-        shortcode,
-        permalink: permalink || `https://www.instagram.com/reel/${shortcode}/`,
-        embedUrl: shortcode ? `https://www.instagram.com/reel/${shortcode}/embed/` : '',
-        title: firstLine.length > 52 ? `${firstLine.slice(0, 49)}...` : firstLine,
-        audioTitle: `@${SYD_PROFILE.handle}`,
-        caption: caption || 'New Reel from @sydx.dj on Instagram.',
-        timestamp: String(item.timestamp || new Date().toISOString()),
-        thumbnailUrl: String(item.thumbnailUrl || item.thumbnail_url || ''),
-        videoUrl: String(item.mediaUrl || item.media_url || ''),
-        source: 'live-feed',
-      };
-    })
-    .slice(0, 12);
-}
-
-function parseViewsCount(views?: string): number {
-  if (!views) return 0;
-  const num = Number(String(views).replace(/[^0-9]/g, ''));
-  return Number.isFinite(num) ? num : 0;
-}
-
-function sortReelsByViews(list: ReelItem[]): ReelItem[] {
-  return [...list].sort((a, b) => parseViewsCount(b.views) - parseViewsCount(a.views));
-}
-
 export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: ReelsSectionProps) {
-  const [reels, setReels] = useState<ReelItem[]>(() => sortReelsByViews(DEFAULT_REELS));
+  const [reels, setReels] = useState<ReelItem[]>(DEFAULT_REELS);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [mutedMap, setMutedMap] = useState<Record<string, boolean>>({});
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   useEffect(() => {
+    const isLocalHost =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (!isLocalHost) return undefined;
+
     let active = true;
-    const envFeed = (import.meta as { env?: Record<string, string> }).env?.VITE_REELS_FEED_URL || '';
-
-    async function syncSilently() {
-      if (envFeed) {
-        try {
-          const res = await fetch(envFeed);
-          if (res.ok) {
-            const parsed = normalizeDirectFeed(await res.json());
-            if (active && parsed.length > 0) setReels(sortReelsByViews(parsed));
-            return;
-          }
-        } catch {
-          // Keep bundled reels
-        }
-      }
-
+    async function syncLocal() {
       try {
         const res = await fetch('./api/reels');
         const ct = res.headers.get('content-type') || '';
         if (res.ok && ct.includes('application/json')) {
           const data = (await res.json()) as ReelsApiResponse;
           if (active && Array.isArray(data.reels) && data.reels.length > 0) {
-            setReels(sortReelsByViews(data.reels));
+            setReels(data.reels.slice(0, 3));
           }
         }
       } catch {
-        // Static deploy uses bundled faststart MP4 reels
+        // Static deploy and offline sessions use bundled reels
       }
     }
 
-    void syncSilently();
+    void syncLocal();
     return () => {
       active = false;
     };
@@ -154,6 +100,8 @@ export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: Ree
             <img
               src="./media/syd-hero.jpg"
               alt="DJ SYD profile"
+              width={64}
+              height={64}
               className="ig-avatar-img"
               loading="lazy"
               decoding="async"
@@ -166,14 +114,14 @@ export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: Ree
             </div>
             <h2 className="ig-display-name">{SYD_PROFILE.displayName}</h2>
             <p className="ig-bio">{SYD_PROFILE.igBio}</p>
-            <p className="ig-stats-line">{SYD_PROFILE.followers} Followers · Featured Reels</p>
+            <p className="ig-stats-line">Featured Reels · Afro · Techno · Bollytech</p>
           </div>
         </div>
 
         <a
           href={SYD_PROFILE.instagramReelsUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="pill-btn pill-btn--orange"
         >
           <Instagram size={15} />
@@ -214,12 +162,6 @@ export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: Ree
 
                 <div className="reel-stage-scrim" aria-hidden="true" />
 
-                {reel.views && (
-                  <div className="reel-stage-top">
-                    <span>{reel.views} plays</span>
-                  </div>
-                )}
-
                 <div className={`reel-center-play ${isPlaying ? 'reel-center-play--hidden' : ''}`}>
                   <span className="release-play-circle" style={{ width: '54px', height: '54px' }}>
                     {isPlaying ? <Pause size={21} /> : <Play size={21} style={{ marginLeft: '2px' }} />}
@@ -251,7 +193,7 @@ export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: Ree
                   <a
                     href={reel.permalink}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="reel-mini-btn"
                     title="Open on Instagram"
                   >
@@ -332,7 +274,7 @@ export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: Ree
               <a
                 href={selectedReel.permalink}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="pill-btn pill-btn--orange"
                 style={{ padding: '8px 16px', fontSize: '13px' }}
               >

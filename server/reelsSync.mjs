@@ -1,4 +1,5 @@
-// Shared Instagram Reels sync service used by Vite dev middleware, server.mjs, and Vercel api/reels.
+// Shared Instagram Reels sync service used by local Vite dev/preview middleware and Node server.mjs.
+// Note: GitHub Pages is pure static hosting and does NOT execute server.mjs, api/reels.ts, or this module.
 
 export const DEFAULT_REELS = [
   {
@@ -7,11 +8,10 @@ export const DEFAULT_REELS = [
     permalink: 'https://www.instagram.com/sydx.dj/reel/DfuATCZTRo2/',
     embedUrl: 'https://www.instagram.com/reel/DfuATCZTRo2/embed/',
     title: 'O Meri Laila × Dilruba Dilnasheen',
-    audioTitle: 'O Meri Laila x Dilruba Dilnasheen',
+    audioTitle: 'O Meri Laila × Dilruba Dilnasheen',
     caption:
       'Laila Majnu × Dil Se mashup — melodic transition engineered for peak-night singalong sets.',
     timestamp: '2026-11-15T06:20:16.000Z',
-    views: '3,905',
     thumbnailUrl: './media/reels/DfuATCZTRo2.jpg',
     videoUrl: './media/reels/DfuATCZTRo2.mp4',
     source: 'snapshot',
@@ -23,10 +23,8 @@ export const DEFAULT_REELS = [
     embedUrl: 'https://www.instagram.com/reel/Dg-lXFpTZXO/embed/',
     title: 'Ilahi (Bollytech Simulation Remix)',
     audioTitle: 'Ilahii Bollytech Remix',
-    caption:
-      'India’s favorite travel anthem “Ilahi” flipped into a global festival drop.',
+    caption: 'India’s favorite travel anthem “Ilahi” flipped into a global festival drop.',
     timestamp: '2026-12-15T17:39:41.000Z',
-    views: '3,423',
     thumbnailUrl: './media/reels/Dg-lXFpTZXO.jpg',
     videoUrl: './media/reels/Dg-lXFpTZXO.mp4',
     source: 'snapshot',
@@ -38,17 +36,17 @@ export const DEFAULT_REELS = [
     embedUrl: 'https://www.instagram.com/reel/DhFjuPVzjmi/embed/',
     title: 'Christmas & New Year Bookings Open',
     audioTitle: 'Original audio',
-    caption:
-      'Bookings open for Christmas and New Year club nights & private sets.',
+    caption: 'Bookings open for Christmas and New Year club nights & private sets.',
     timestamp: '2026-12-18T10:43:25.000Z',
-    views: '1,308',
     thumbnailUrl: './media/reels/DhFjuPVzjmi.jpg',
     videoUrl: './media/reels/DhFjuPVzjmi.mp4',
     source: 'snapshot',
   },
 ];
 
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL_MS = 10 * 60 * 1000;
+const MAX_FEED_BYTES = 512 * 1024;
+const TRUSTED_FEED_HOSTS = new Set(['feeds.behold.so', 'graph.instagram.com']);
 const cache = new Map();
 
 function extractShortcode(permalink = '') {
@@ -56,115 +54,129 @@ function extractShortcode(permalink = '') {
   return match ? match[1] : '';
 }
 
-function normalizeCaptionTitle(caption = '', fallback = 'New Reel // @sydx.dj') {
+function normalizeCaptionTitle(caption = '', fallback = 'DJ SYD Reel') {
   const firstLine = caption.split('\n')[0]?.trim() || '';
   const cleaned = firstLine.replace(/#\S+/g, '').trim();
   if (!cleaned) return fallback;
   return cleaned.length > 52 ? `${cleaned.slice(0, 49)}...` : cleaned;
 }
 
+function validateTrustedUrl(rawUrl) {
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    throw new Error('Invalid feed configuration');
+  }
+  if (parsed.protocol !== 'https:') {
+    throw new Error('Feed URL must use HTTPS');
+  }
+  if (parsed.username || parsed.password || parsed.port) {
+    throw new Error('Disallowed URL components');
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (!TRUSTED_FEED_HOSTS.has(host)) {
+    throw new Error('Untrusted feed host');
+  }
+  return parsed.toString();
+}
+
+async function readJsonWithLimit(res) {
+  const contentLength = Number(res.headers.get('content-length') || 0);
+  if (contentLength > MAX_FEED_BYTES) {
+    throw new Error('Upstream response exceeded size limit');
+  }
+  const reader = res.body?.getReader();
+  if (!reader) {
+    const text = await res.text();
+    if (Buffer.byteLength(text, 'utf8') > MAX_FEED_BYTES) {
+      throw new Error('Upstream response exceeded size limit');
+    }
+    return JSON.parse(text);
+  }
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_FEED_BYTES) {
+      await reader.cancel();
+      throw new Error('Upstream response exceeded size limit');
+    }
+    chunks.push(value);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
+
 function normalizeExternalFeed(raw, sourceLabel) {
-  const items = Array.isArray(raw) ? raw : Array.isArray(raw?.posts) ? raw.posts : Array.isArray(raw?.data) ? raw.data : [];
-  const reels = items
+  const items = Array.isArray(raw)
+    ? raw
+    : Array.isArray(raw?.posts)
+      ? raw.posts
+      : Array.isArray(raw?.data)
+        ? raw.data
+        : [];
+
+  return items
     .filter((item) => {
       const type = String(item.media_type || item.mediaType || item.type || '').toUpperCase();
       const product = String(item.media_product_type || '').toUpperCase();
       const permalink = String(item.permalink || item.url || '');
-      return (
-        type === 'VIDEO' ||
-        type === 'REELS' ||
-        product === 'REELS' ||
-        permalink.includes('/reel/')
-      );
+      return type === 'VIDEO' || type === 'REELS' || product === 'REELS' || permalink.includes('/reel/');
     })
     .map((item) => {
-      const permalink = item.permalink || item.url || '';
+      const permalink = String(item.permalink || item.url || '');
       const shortcode = extractShortcode(permalink) || String(item.id || '');
-      const caption = item.caption || item.prunedCaption || '';
+      const caption = String(item.caption || item.prunedCaption || '');
       return {
         id: String(item.id || shortcode),
         shortcode,
         permalink: permalink || `https://www.instagram.com/reel/${shortcode}/`,
         embedUrl: shortcode ? `https://www.instagram.com/reel/${shortcode}/embed/` : '',
         title: normalizeCaptionTitle(caption, 'DJ SYD Reel'),
-        audioTitle: item.audioTitle || '@sydx.dj // Original Reel Audio',
-        caption: caption || 'New Reel from @sydx.dj on Instagram.',
-        timestamp: item.timestamp || new Date().toISOString(),
-        views: item.views ? String(item.views) : '',
-        thumbnailUrl: item.thumbnailUrl || item.thumbnail_url || item.sizes?.medium?.mediaUrl || item.mediaUrl || '',
-        videoUrl: item.mediaUrl || item.media_url || '',
+        audioTitle: String(item.audioTitle || '@sydx.dj'),
+        caption: caption || 'Reel from @sydx.dj on Instagram.',
+        timestamp: String(item.timestamp || new Date().toISOString()),
+        thumbnailUrl: String(item.thumbnailUrl || item.thumbnail_url || item.sizes?.medium?.mediaUrl || ''),
+        videoUrl: String(item.mediaUrl || item.media_url || ''),
         source: sourceLabel,
       };
     })
-    .filter((r) => r.shortcode || r.videoUrl);
-
-  return reels.slice(0, 12);
+    .filter((r) => r.shortcode || r.videoUrl)
+    .slice(0, 6);
 }
 
 async function fetchFromFeedUrl(feedUrl) {
-  const res = await fetch(feedUrl, {
+  const safeUrl = validateTrustedUrl(feedUrl);
+  const res = await fetch(safeUrl, {
     headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(8000),
+    redirect: 'error',
+    signal: AbortSignal.timeout(5000),
   });
-  if (!res.ok) throw new Error(`Feed HTTP ${res.status}`);
-  const data = await res.json();
+  if (!res.ok) throw new Error('Feed request failed');
+  const data = await readJsonWithLimit(res);
   return normalizeExternalFeed(data, 'live-feed');
 }
 
 async function fetchFromGraphApi(token) {
   const fields = 'id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp';
-  const url = `https://graph.instagram.com/me/media?fields=${fields}&limit=16&access_token=${encodeURIComponent(token)}`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  if (!res.ok) throw new Error(`Instagram Graph API HTTP ${res.status}`);
-  const data = await res.json();
+  const url = `https://graph.instagram.com/me/media?fields=${fields}&limit=10&access_token=${encodeURIComponent(token)}`;
+  const res = await fetch(url, {
+    headers: { Accept: 'application/json' },
+    redirect: 'error',
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!res.ok) throw new Error('Graph API request failed');
+  const data = await readJsonWithLimit(res);
   return normalizeExternalFeed(data, 'graph-api');
 }
 
-async function fetchPublicProfile(username) {
-  const url = `https://www.instagram.com/api/v1/users/web_profile_info/?username=${encodeURIComponent(username)}`;
-  const res = await fetch(url, {
-    headers: {
-      'x-ig-app-id': '936619743392459',
-      'User-Agent':
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      Accept: '*/*',
-    },
-    signal: AbortSignal.timeout(7000),
-  });
-  if (!res.ok) throw new Error(`Instagram public web HTTP ${res.status}`);
-  const json = await res.json();
-  const edges = json?.data?.user?.edge_owner_to_timeline_media?.edges || [];
-  const reels = edges
-    .map((e) => e?.node)
-    .filter((n) => n && (n.is_video || n.__typename === 'GraphVideo'))
-    .map((n) => {
-      const caption = n.edge_media_to_caption?.edges?.[0]?.node?.text || '';
-      return {
-        id: String(n.id || n.shortcode),
-        shortcode: n.shortcode,
-        permalink: `https://www.instagram.com/${username}/reel/${n.shortcode}/`,
-        embedUrl: `https://www.instagram.com/reel/${n.shortcode}/embed/`,
-        title: normalizeCaptionTitle(caption, 'DJ SYD Reel'),
-        audioTitle: `@${username} // Reel`,
-        caption,
-        timestamp: n.taken_at_timestamp
-          ? new Date(n.taken_at_timestamp * 1000).toISOString()
-          : new Date().toISOString(),
-        views: n.video_view_count ? Number(n.video_view_count).toLocaleString('en-US') : '',
-        thumbnailUrl: n.thumbnail_src || n.display_url || '',
-        videoUrl: n.video_url || '',
-        source: 'instagram-public',
-      };
-    });
-  if (reels.length === 0) throw new Error('No public video edges returned');
-  return reels.slice(0, 12);
-}
-
-export async function getInstagramReels({ feedUrl, accessToken, username = 'sydx.dj', forceRefresh = false } = {}) {
-  const envFeedUrl = feedUrl || process.env.REELS_FEED_URL || process.env.VITE_REELS_FEED_URL || '';
-  const envToken = accessToken || process.env.IG_ACCESS_TOKEN || '';
-  const targetUser = process.env.IG_USERNAME || username;
-  const cacheKey = `${targetUser}|${envFeedUrl}|${Boolean(envToken)}`;
+export async function getInstagramReels({ forceRefresh = false } = {}) {
+  const envFeedUrl = process.env.REELS_FEED_URL || '';
+  const envToken = process.env.IG_ACCESS_TOKEN || '';
+  const targetUser = (process.env.IG_USERNAME || 'sydx.dj').replace(/[^a-zA-Z0-9._]/g, '');
+  const cacheKey = `${targetUser}|${Boolean(envFeedUrl)}|${Boolean(envToken)}`;
 
   const existing = cache.get(cacheKey);
   if (!forceRefresh && existing && Date.now() - existing.cachedAt < CACHE_TTL_MS) {
@@ -173,7 +185,7 @@ export async function getInstagramReels({ feedUrl, accessToken, username = 'sydx
 
   let reels = null;
   let syncMode = 'snapshot';
-  let note = 'Showing verified @sydx.dj reels snapshot. Connect Behold.so feed or Meta IG token for automatic live updates.';
+  let note = 'Serving curated @sydx.dj reels snapshot.';
 
   if (envFeedUrl) {
     try {
@@ -181,10 +193,10 @@ export async function getInstagramReels({ feedUrl, accessToken, username = 'sydx
       if (fetched.length > 0) {
         reels = fetched;
         syncMode = 'live-feed';
-        note = 'Auto-synced live via external Instagram JSON feed.';
+        note = 'Auto-synced via server feed configuration.';
       }
-    } catch (err) {
-      note = `Feed URL sync failed (${err.message}); showing verified @sydx.dj snapshot.`;
+    } catch {
+      note = 'External feed unavailable; serving verified @sydx.dj snapshot.';
     }
   }
 
@@ -194,23 +206,10 @@ export async function getInstagramReels({ feedUrl, accessToken, username = 'sydx
       if (fetched.length > 0) {
         reels = fetched;
         syncMode = 'graph-api';
-        note = 'Auto-synced live via official Meta Instagram Graph API.';
-      }
-    } catch (err) {
-      note = `Graph API sync failed (${err.message}); showing verified @sydx.dj snapshot.`;
-    }
-  }
-
-  if (!reels) {
-    try {
-      const fetched = await fetchPublicProfile(targetUser);
-      if (fetched.length > 0) {
-        reels = fetched;
-        syncMode = 'instagram-public';
-        note = `Auto-synced from @${targetUser} public Instagram profile.`;
+        note = 'Auto-synced via Instagram Graph API.';
       }
     } catch {
-      // Expected when Instagram enforces login/rate-limit on server IP
+      note = 'Graph API unavailable; serving verified @sydx.dj snapshot.';
     }
   }
 

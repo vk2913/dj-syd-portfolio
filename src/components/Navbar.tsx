@@ -52,7 +52,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
           <a
             href={getWhatsAppBookingUrl()}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="pill-btn pill-btn--light"
           >
             <MessageCircle size={14} />
@@ -103,7 +103,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
             <a
               href={getWhatsAppBookingUrl()}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{ color: 'var(--accent-bright)', fontWeight: 500 }}
             >
               Book on WhatsApp →

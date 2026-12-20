@@ -22,7 +22,7 @@ export function FloatingPlayer({ deck, onJumpToTracks }: FloatingPlayerProps) {
         onClick={onJumpToTracks}
         title="Jump to My Tracks"
       >
-        <img src={track.src} alt="" className="floating-player__thumb" />
+        <img src={track.src} alt="" width={36} height={36} className="floating-player__thumb" />
         <div className="floating-player__text">
           <div className="floating-player__title">
             {deck.isPlaying && (

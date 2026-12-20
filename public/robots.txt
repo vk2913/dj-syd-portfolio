@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vk2913.github.io/dj-syd-portfolio/sitemap.xml

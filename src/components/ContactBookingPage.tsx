@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Check, Download, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Share2 } from 'lucide-react';
+import { Check, Download, ExternalLink, FileText, Instagram, Mail, MapPin, MessageCircle, Share2 } from 'lucide-react';
 import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
+import { BpmWaveStrip } from './BpmWaveStrip';
 
 const ModelViewer = lazy(() => import('./ModelViewer'));
 
@@ -136,7 +137,7 @@ export function ContactBookingPage() {
             <a
               href={whatsappUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="pill-btn pill-btn--orange pill-btn--lg"
             >
               <MessageCircle size={17} />
@@ -159,6 +160,14 @@ export function ContactBookingPage() {
                 <Download size={14} />
                 Press Photo
               </a>
+              <a
+                href="./media/DJ-SYD-EPK.pdf"
+                download="DJ-SYD-EPK.pdf"
+                className="pill-btn pill-btn--ghost"
+              >
+                <FileText size={14} />
+                EPK PDF
+              </a>
             </div>
           </div>
         </div>
@@ -167,7 +176,7 @@ export function ContactBookingPage() {
           <a
             href={whatsappUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="contact-channel-card"
           >
             <div className="contact-channel-icon">
@@ -183,7 +192,7 @@ export function ContactBookingPage() {
           <a
             href={SYD_PROFILE.instagramUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="contact-channel-card"
           >
             <div className="contact-channel-icon">
@@ -208,6 +217,8 @@ export function ContactBookingPage() {
           </a>
         </div>
       </div>
+
+      <BpmWaveStrip />
     </section>
   );
 }

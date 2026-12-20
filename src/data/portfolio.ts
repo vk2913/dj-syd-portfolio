@@ -7,7 +7,6 @@ export interface ReelItem {
   audioTitle: string;
   caption: string;
   timestamp: string;
-  views?: string;
   thumbnailUrl?: string;
   videoUrl?: string;
   source?: string;
@@ -40,7 +39,6 @@ export const SYD_PROFILE = {
   displayName: 'SYD | DJ',
   handle: 'sydx.dj',
   igBio: 'Hustling until I make it one day 🧿',
-  followers: '281',
   instagramUrl: 'https://www.instagram.com/sydx.dj/',
   instagramReelsUrl: 'https://www.instagram.com/sydx.dj/reels/',
   taglineLeft: 'Afro · Techno · Bollywood',
@@ -115,7 +113,6 @@ export const DEFAULT_REELS: ReelItem[] = [
     audioTitle: 'O Meri Laila × Dilruba Dilnasheen',
     caption: 'Melodic club mashup engineered for crowd singalongs.',
     timestamp: '2026-11-15T06:20:16.000Z',
-    views: '3,905',
     thumbnailUrl: './media/reels/DfuATCZTRo2.jpg',
     videoUrl: './media/reels/DfuATCZTRo2.mp4',
     source: 'cached-mp4',
@@ -129,7 +126,6 @@ export const DEFAULT_REELS: ReelItem[] = [
     audioTitle: 'Ilahii Bollytech Remix',
     caption: 'India’s favorite travel anthem “Ilahi” flipped into a global festival drop.',
     timestamp: '2026-12-15T17:39:41.000Z',
-    views: '3,423',
     thumbnailUrl: './media/reels/Dg-lXFpTZXO.jpg',
     videoUrl: './media/reels/Dg-lXFpTZXO.mp4',
     source: 'cached-mp4',
@@ -143,7 +139,6 @@ export const DEFAULT_REELS: ReelItem[] = [
     audioTitle: 'Original audio',
     caption: 'Bookings open for Christmas and New Year club nights & private sets.',
     timestamp: '2026-12-18T10:43:25.000Z',
-    views: '1,308',
     thumbnailUrl: './media/reels/DhFjuPVzjmi.jpg',
     videoUrl: './media/reels/DhFjuPVzjmi.mp4',
     source: 'cached-mp4',

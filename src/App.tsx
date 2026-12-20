@@ -116,7 +116,7 @@ export function App() {
         <a
           href={SYD_PROFILE.instagramUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           style={{ color: '#ffffff' }}
         >
           @{SYD_PROFILE.handle}
