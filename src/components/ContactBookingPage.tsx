@@ -142,10 +142,10 @@ export function ContactBookingPage() {
                 width="100%"
                 height="100%"
                 environment="none"
-                exposure={1.15}
+                exposure={1.36}
                 autoRotate
                 autoRotateSpeed={0.55}
-                autoRotateDelay={1.8}
+                autoRotateDelay={1.6}
                 dragRotate
                 turntable
                 ring
@@ -154,9 +154,9 @@ export function ContactBookingPage() {
                 hoverTilt={isCoarsePointer ? 0 : 0.08}
                 float={isCoarsePointer ? 0 : 0.14}
                 shadow={false}
-                fit={0.78}
-                startAngle={-28}
-                tilt={24}
+                fit={0.88}
+                startAngle={-24}
+                tilt={25}
               />
             </Suspense>
           )}

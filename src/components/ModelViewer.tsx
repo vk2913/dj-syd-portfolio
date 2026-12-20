@@ -619,10 +619,10 @@ export function ModelViewer({
         }}
       >
         <Exposure value={exposure} />
-        <ambientLight intensity={1.35} />
-        <directionalLight position={[3.5, 6, 4.5]} intensity={2.2} color="#fff5eb" />
-        <directionalLight position={[-4.5, 2.5, -4]} intensity={1.45} color="#ff771c" />
-        <directionalLight position={[0, -2, 3]} intensity={0.65} color="#d4d4d8" />
+        <ambientLight intensity={1.55} />
+        <directionalLight position={[3.5, 6, 4.5]} intensity={2.45} color="#fff5eb" />
+        <directionalLight position={[-4.5, 2.5, -4]} intensity={1.7} color="#ff771c" />
+        <directionalLight position={[0, 2, 4]} intensity={0.85} color="#e4e4e7" />
         <Lighting environment={environment} intensity={environmentIntensity} />
         <Suspense fallback={null}>
           {url && (
