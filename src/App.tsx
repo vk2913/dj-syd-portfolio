@@ -5,6 +5,8 @@ import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ReelsSection } from './components/ReelsSection';
+import { FloatingPlayer } from './components/FloatingPlayer';
+import { useAudioDeck } from './hooks/useAudioDeck';
 import { ReelItem, SYD_PROFILE } from './data/portfolio';
 
 const TracksSection = lazy(() =>
@@ -20,6 +22,7 @@ export function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const [selectedReel, setSelectedReel] = useState<ReelItem | null>(null);
+  const deck = useAudioDeck();
 
   useEffect(() => {
     const isDesktopPointer = window.matchMedia('(pointer: fine)').matches;
@@ -89,18 +92,24 @@ export function App() {
       <Navbar onNavigate={scrollToSection} />
 
       <main>
-        <Hero onWatchReels={() => scrollToSection('instagram-reels')} />
+        <Hero deck={deck} onWatchReels={() => scrollToSection('instagram-reels')} />
 
-        <ReelsSection selectedReel={selectedReel} onSelectReel={setSelectedReel} />
+        <ReelsSection
+          selectedReel={selectedReel}
+          onSelectReel={setSelectedReel}
+          onWillPlayReel={deck.pausePlayback}
+        />
 
         <Suspense fallback={<section id="tracks" className="page-section tracks-section" />}>
-          <TracksSection />
+          <TracksSection deck={deck} />
         </Suspense>
 
         <Suspense fallback={<section id="contact" className="page-section contact-page" />}>
           <ContactBookingPage />
         </Suspense>
       </main>
+
+      <FloatingPlayer deck={deck} onJumpToTracks={() => scrollToSection('tracks')} />
 
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} DJ SYD</span>

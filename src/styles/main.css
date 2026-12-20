@@ -150,11 +150,12 @@ img {
   justify-content: center;
   gap: 8px;
   padding: 10px 20px;
-  min-height: 40px;
+  min-height: 44px;
   border-radius: 9999px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: -0.01em;
+  touch-action: manipulation;
   transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   white-space: nowrap;
 }
@@ -440,10 +441,18 @@ img {
   margin-top: 4px;
 }
 
+.ig-stats-line {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--accent-bright);
+  margin-top: 4px;
+}
+
 .reels-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .reel-card {
@@ -681,9 +690,21 @@ img {
 }
 
 .track-deck-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
   font-weight: 600;
   color: #ffffff;
+}
+
+.eq-bars--mini {
+  height: 10px;
+  gap: 2px;
+}
+
+.eq-bars--mini .eq-bar {
+  background: var(--accent-bright);
 }
 
 .track-deck-sub {
@@ -835,6 +856,19 @@ img {
   margin-top: 8px;
 }
 
+.contact-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.contact-utility-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .direct-links-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -932,6 +966,113 @@ img {
   padding: 18px;
 }
 
+/* PERSISTENT MINI AUDIO PLAYER */
+.floating-player {
+  position: fixed;
+  right: 20px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 65;
+  width: min(360px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(12, 12, 15, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 89, 0, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.floating-player__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+
+.floating-player__info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.floating-player__thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.floating-player__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.floating-player__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floating-player__sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floating-player__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.floating-player__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.floating-player__btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.floating-player__btn--primary {
+  background: var(--accent);
+  color: #000000;
+}
+
+.floating-player__btn--primary:hover {
+  background: var(--accent-bright);
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .reels-grid {
@@ -941,6 +1082,11 @@ img {
   .about-rig-grid,
   .direct-links-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-cta-actions {
+    align-items: flex-start;
+    width: 100%;
   }
 }
 
@@ -991,6 +1137,25 @@ img {
   }
 
   .hero-cta-group .pill-btn {
+    flex: 1 1 auto;
+    min-width: 132px;
+  }
+
+  .floating-player {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .contact-cta-actions .pill-btn--lg {
+    width: 100%;
+  }
+
+  .contact-utility-row {
+    width: 100%;
+  }
+
+  .contact-utility-row .pill-btn {
     flex: 1;
   }
 }

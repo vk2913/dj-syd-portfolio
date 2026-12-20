@@ -1,34 +1,40 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import { MY_TRACKS, TrackCardItem } from '../data/portfolio';
+import { MY_TRACKS } from '../data/portfolio';
+import { AudioDeckController, formatTrackTime } from '../hooks/useAudioDeck';
 import LiquidDrag, { LiquidDragItem } from './LiquidDrag';
 
-function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
-  const mins = Math.floor(seconds / 60);
-  const secs = Math.floor(seconds % 60);
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+interface TracksSectionProps {
+  deck: AudioDeckController;
 }
 
-export function TracksSection() {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [isMuted, setIsMuted] = useState(false);
+export function TracksSection({ deck }: TracksSectionProps) {
+  const {
+    selectedIndex,
+    setSelectedIndex,
+    playingTrackId,
+    playingTrack,
+    activeTrack,
+    isPlaying,
+    currentTime,
+    duration,
+    isMuted,
+    toggleTrackPlayback,
+    scrubTo,
+    toggleMute,
+  } = deck;
 
-  const supportsWebGL2 = useMemo(() => {
+  const { supportsWebGL2, maxDpr } = useMemo(() => {
     try {
       const nav = navigator as { deviceMemory?: number; connection?: { saveData?: boolean } };
+      const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
       if (nav.connection?.saveData || (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2)) {
-        return false;
+        return { supportsWebGL2: false, maxDpr: 1 };
       }
       const c = document.createElement('canvas');
-      return Boolean(c.getContext('webgl2'));
+      return { supportsWebGL2: Boolean(c.getContext('webgl2')), maxDpr: coarse ? 1.25 : 1.5 };
     } catch {
-      return false;
+      return { supportsWebGL2: false, maxDpr: 1 };
     }
   }, []);
 
@@ -45,68 +51,8 @@ export function TracksSection() {
     []
   );
 
-  const activeTrack: TrackCardItem = MY_TRACKS[selectedIndex] || MY_TRACKS[0];
-  const playingTrack = MY_TRACKS.find((t) => t.id === playingTrackId) || activeTrack;
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const onTimeUpdate = () => setCurrentTime(audio.currentTime);
-    const onLoadedMetadata = () => setDuration(audio.duration || 0);
-    const onEnded = () => setIsPlaying(false);
-
-    audio.addEventListener('timeupdate', onTimeUpdate);
-    audio.addEventListener('loadedmetadata', onLoadedMetadata);
-    audio.addEventListener('ended', onEnded);
-    return () => {
-      audio.removeEventListener('timeupdate', onTimeUpdate);
-      audio.removeEventListener('loadedmetadata', onLoadedMetadata);
-      audio.removeEventListener('ended', onEnded);
-    };
-  }, []);
-
-  const toggleTrackPlayback = async (track: TrackCardItem) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (playingTrackId === track.id) {
-      if (isPlaying) {
-        audio.pause();
-        setIsPlaying(false);
-      } else {
-        await audio.play().catch(() => {});
-        setIsPlaying(true);
-      }
-      return;
-    }
-
-    setPlayingTrackId(track.id);
-    setCurrentTime(0);
-    audio.src = track.audioSrc;
-    audio.load();
-    await audio.play().catch(() => {});
-    setIsPlaying(true);
-  };
-
-  const handleScrub = (val: number) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = val;
-    setCurrentTime(val);
-  };
-
-  const toggleMute = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
-
   return (
     <section id="tracks" className="page-section tracks-section">
-      <audio ref={audioRef} preload="metadata" src={MY_TRACKS[0].audioSrc} />
-
       <div className="tracks-header">
         <div>
           <span className="section-label">ORIGINALS &amp; REMIXES</span>
@@ -131,7 +77,7 @@ export function TracksSection() {
             rotateImages={false}
             fontFamily="'Archivo Narrow', 'Space Grotesk', sans-serif"
             fontWeight={700}
-            maxDpr={1.5}
+            maxDpr={maxDpr}
             draggable
             keyboard
             showArrows
@@ -159,7 +105,7 @@ export function TracksSection() {
                 void toggleTrackPlayback(track);
               }}
             >
-              <img src={track.src} alt={track.alt} />
+              <img src={track.src} alt={track.alt} loading="lazy" decoding="async" />
               <span>{track.title}</span>
             </button>
           ))}
@@ -179,9 +125,19 @@ export function TracksSection() {
         </button>
 
         <div className="track-deck-meta">
-          <div className="track-deck-name">{playingTrack.title}</div>
+          <div className="track-deck-name">
+            {isPlaying && (
+              <span className="eq-bars eq-bars--mini" aria-hidden="true">
+                <span className="eq-bar" />
+                <span className="eq-bar" />
+                <span className="eq-bar" />
+              </span>
+            )}
+            <span>{playingTrack.title}</span>
+          </div>
           <div className="track-deck-sub">
-            {playingTrack.subtitle} · {formatTime(currentTime)} / {duration ? formatTime(duration) : playingTrack.durationLabel}
+            {playingTrack.subtitle} · {formatTrackTime(currentTime)} /{' '}
+            {duration ? formatTrackTime(duration) : playingTrack.durationLabel}
           </div>
         </div>
 
@@ -191,7 +147,7 @@ export function TracksSection() {
           min={0}
           max={duration || 100}
           value={Math.min(currentTime, duration || 100)}
-          onChange={(e) => handleScrub(Number(e.target.value))}
+          onChange={(e) => scrubTo(Number(e.target.value))}
           aria-label="Seek track"
         />
 

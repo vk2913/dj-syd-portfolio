@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Check, Download, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Share2 } from 'lucide-react';
 import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
 
 const ModelViewer = lazy(() => import('./ModelViewer'));
@@ -11,6 +11,30 @@ export function ContactBookingPage() {
   )}`;
   const rigRef = useRef<HTMLDivElement | null>(null);
   const [show3D, setShow3D] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleShareEpk = async () => {
+    const shareUrl = window.location.href.split('#')[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'DJ SYD — Official Portfolio',
+          text: 'Check out DJ SYD (@sydx.dj) — Live Reels, Mixes & Bookings',
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // Fallback to copy below if dismissed/unsupported
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2200);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
 
   const isCoarsePointer =
     typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
@@ -51,6 +75,11 @@ export function ContactBookingPage() {
               ))}
             </div>
             <div className="equipment-pills" style={{ justifyContent: 'flex-start', marginTop: '8px' }}>
+              {SYD_PROFILE.eventTypes.map((ev) => (
+                <span key={ev} className="equipment-pill">
+                  {ev}
+                </span>
+              ))}
               {SYD_PROFILE.setupTags.map((tag) => (
                 <span key={tag} className="equipment-pill">
                   {tag}
@@ -103,15 +132,35 @@ export function ContactBookingPage() {
             </p>
           </div>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="pill-btn pill-btn--orange pill-btn--lg"
-          >
-            <MessageCircle size={17} />
-            Book on WhatsApp
-          </a>
+          <div className="contact-cta-actions">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="pill-btn pill-btn--orange pill-btn--lg"
+            >
+              <MessageCircle size={17} />
+              Book on WhatsApp
+            </a>
+            <div className="contact-utility-row">
+              <button
+                type="button"
+                className="pill-btn pill-btn--ghost"
+                onClick={() => void handleShareEpk()}
+              >
+                {copiedLink ? <Check size={14} /> : <Share2 size={14} />}
+                {copiedLink ? 'Link Copied' : 'Share Link'}
+              </button>
+              <a
+                href="./media/syd-press.jpg"
+                download="DJ-SYD-Press-Photo.jpg"
+                className="pill-btn pill-btn--ghost"
+              >
+                <Download size={14} />
+                Press Photo
+              </a>
+            </div>
+          </div>
         </div>
 
         <div className="direct-links-grid">

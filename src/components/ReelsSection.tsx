@@ -15,6 +15,7 @@ import { DEFAULT_REELS, ReelItem, ReelsApiResponse, SYD_PROFILE } from '../data/
 interface ReelsSectionProps {
   selectedReel: ReelItem | null;
   onSelectReel: (reel: ReelItem | null) => void;
+  onWillPlayReel?: () => void;
 }
 
 function normalizeDirectFeed(raw: unknown): ReelItem[] {
@@ -60,7 +61,7 @@ function sortReelsByViews(list: ReelItem[]): ReelItem[] {
   return [...list].sort((a, b) => parseViewsCount(b.views) - parseViewsCount(a.views));
 }
 
-export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) {
+export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: ReelsSectionProps) {
   const [reels, setReels] = useState<ReelItem[]>(() => sortReelsByViews(DEFAULT_REELS));
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [mutedMap, setMutedMap] = useState<Record<string, boolean>>({});
@@ -120,6 +121,7 @@ export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) 
     }
 
     if (vid.paused) {
+      onWillPlayReel?.();
       pauseAllVideosExcept(reel.id);
       void vid.play().catch(() => {});
       setPlayingId(reel.id);
@@ -137,6 +139,7 @@ export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) 
   };
 
   const handleOpenTheater = (reel: ReelItem) => {
+    onWillPlayReel?.();
     pauseAllVideosExcept(null);
     setPlayingId(null);
     onSelectReel(reel);
@@ -148,7 +151,13 @@ export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) 
       <div className="ig-profile-banner">
         <div className="ig-profile-left">
           <div className="ig-avatar-ring">
-            <img src="./media/syd-hero.jpg" alt="DJ SYD profile" className="ig-avatar-img" />
+            <img
+              src="./media/syd-hero.jpg"
+              alt="DJ SYD profile"
+              className="ig-avatar-img"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div>
             <div className="ig-handle-row">
@@ -157,6 +166,7 @@ export function ReelsSection({ selectedReel, onSelectReel }: ReelsSectionProps) 
             </div>
             <h2 className="ig-display-name">{SYD_PROFILE.displayName}</h2>
             <p className="ig-bio">{SYD_PROFILE.igBio}</p>
+            <p className="ig-stats-line">{SYD_PROFILE.followers} Followers · Featured Reels</p>
           </div>
         </div>
 

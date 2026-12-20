@@ -1,11 +1,16 @@
-import { MessageCircle } from 'lucide-react';
-import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
+import { MessageCircle, Pause, Play } from 'lucide-react';
+import { getWhatsAppBookingUrl, MY_TRACKS, SYD_PROFILE } from '../data/portfolio';
+import { AudioDeckController } from '../hooks/useAudioDeck';
 
 interface HeroProps {
   onWatchReels: () => void;
+  deck: AudioDeckController;
 }
 
-export function Hero({ onWatchReels }: HeroProps) {
+export function Hero({ onWatchReels, deck }: HeroProps) {
+  const leadTrack = MY_TRACKS[0];
+  const isLeadPlaying = deck.isPlaying && deck.playingTrackId === leadTrack.id;
+
   return (
     <section id="hero" className="hero-section">
       <div className="hero-bg-wrap">
@@ -13,6 +18,9 @@ export function Hero({ onWatchReels }: HeroProps) {
           src="./media/syd-hero.jpg"
           alt="DJ SYD studio portrait"
           className="hero-portrait"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
         />
       </div>
       <div className="hero-vignette" aria-hidden="true" />
@@ -33,6 +41,14 @@ export function Hero({ onWatchReels }: HeroProps) {
         <p className="hero-summary">{SYD_PROFILE.heroSummary}</p>
 
         <div className="hero-cta-group">
+          <button
+            type="button"
+            className="pill-btn pill-btn--orange"
+            onClick={() => void deck.toggleTrackPlayback(leadTrack)}
+          >
+            {isLeadPlaying ? <Pause size={15} /> : <Play size={15} style={{ marginLeft: '1px' }} />}
+            {isLeadPlaying ? 'Pause Mix' : 'Play Mix'}
+          </button>
           <button
             type="button"
             className="pill-btn pill-btn--ghost"
