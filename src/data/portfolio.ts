@@ -71,10 +71,10 @@ export function getWhatsAppBookingUrl(): string {
 
 export const MY_TRACKS: TrackCardItem[] = [
   {
-    id: 'rec-2026-12-20',
+    id: 'vailiyaan-de-sardar',
     src: './media/tracks/syd-track-4.jpg',
-    alt: 'DJ SYD Live Mix ID Dec 20 cover',
-    title: 'Live Mix ID (Dec 20)',
+    alt: 'DJ SYD Vailiyaan De Sardar Remix cover',
+    title: 'Vailiyaan De Sardar Remix',
     subtitle: 'Afro · Techno · 02:03',
     audioSrc: './media/tracks/rec-2026-12-20.mp3',
     durationLabel: '02:03',
@@ -102,17 +102,6 @@ export const MY_TRACKS: TrackCardItem[] = [
     durationLabel: '03:08',
     background: '#09090d',
     color: '#ffffff',
-  },
-  {
-    id: 'maniac-saki-saki',
-    src: './media/tracks/syd-track-3.jpg',
-    alt: 'DJ SYD Maniac x Saki Saki cover',
-    title: 'Maniac × Saki Saki',
-    subtitle: 'Club Mashup · 01:22',
-    audioSrc: './media/tracks/maniac-x-saki-saki.mp3',
-    durationLabel: '01:22',
-    background: '#0a0c12',
-    color: '#f5f5f5',
   },
 ];
 

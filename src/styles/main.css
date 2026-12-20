@@ -261,8 +261,10 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  filter: contrast(1.06) saturate(1.08);
+  object-position: center 20%;
+  filter: contrast(1.04) saturate(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 42%, #000000 54%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 42%, #000000 54%, transparent 100%);
 }
 
 .hero-vignette {
@@ -271,8 +273,8 @@ img {
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.14) 28%, rgba(0, 0, 0, 0.12) 66%, rgba(0, 0, 0, 0.96) 100%),
-    radial-gradient(circle at 50% 48%, rgba(255, 90, 0, 0.08) 0%, rgba(0, 0, 0, 0.7) 76%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.08) 26%, rgba(0, 0, 0, 0.14) 64%, #000000 98%),
+    radial-gradient(circle at 50% 44%, rgba(255, 89, 0, 0.05) 0%, rgba(0, 0, 0, 0.78) 78%);
 }
 
 .hero-headline-block {
