@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { MY_TRACKS, TrackCardItem } from '../data/portfolio';
-import FlexCarousel from './FlexCarousel';
+import LiquidDrag, { LiquidDragItem } from './LiquidDrag';
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
@@ -31,6 +31,19 @@ export function TracksSection() {
       return false;
     }
   }, []);
+
+  const liquidItems: LiquidDragItem[] = useMemo(
+    () =>
+      MY_TRACKS.map((track) => ({
+        title: track.title,
+        image: track.src,
+        background: track.background || '#0a0a0c',
+        color: track.color || '#ffffff',
+        imageScale: 1.08,
+        alt: track.alt,
+      })),
+    []
+  );
 
   const activeTrack: TrackCardItem = MY_TRACKS[selectedIndex] || MY_TRACKS[0];
   const playingTrack = MY_TRACKS.find((t) => t.id === playingTrackId) || activeTrack;
@@ -104,22 +117,33 @@ export function TracksSection() {
 
       {supportsWebGL2 ? (
         <div className="tracks-carousel-wrap">
-          <FlexCarousel
-            items={MY_TRACKS}
-            preset="liquid"
-            intro="rise"
-            fit="square"
-            cardHeight={0.48}
-            gap={14}
-            radius={14}
-            squeeze={0.2}
-            focusOnClick={false}
-            captions
+          <LiquidDrag
+            items={liquidItems}
+            initialIndex={0}
             activeIndex={selectedIndex}
-            onChange={(index) => setSelectedIndex(index)}
-            onSelect={(index, item) => {
-              setSelectedIndex(index);
-              void toggleTrackPlayback(item);
+            duration={0.85}
+            dragSensitivity={1}
+            distortion={1}
+            dispersion={1}
+            shine={1}
+            titleSize={1}
+            imageSize={1}
+            rotateImages={false}
+            fontFamily="'Archivo Narrow', 'Space Grotesk', sans-serif"
+            fontWeight={700}
+            maxDpr={1.5}
+            draggable
+            keyboard
+            showArrows
+            loop
+            ariaLabel="DJ SYD tracks carousel"
+            onIndexChange={(index) => setSelectedIndex(index)}
+            onSelect={(index) => {
+              const targetTrack = MY_TRACKS[index];
+              if (targetTrack) {
+                setSelectedIndex(index);
+                void toggleTrackPlayback(targetTrack);
+              }
             }}
           />
         </div>

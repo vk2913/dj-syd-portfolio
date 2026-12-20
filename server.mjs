@@ -18,6 +18,7 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
   '.mpeg': 'audio/mpeg',
   '.mp4': 'video/mp4',
   '.woff2': 'font/woff2',
@@ -49,8 +50,8 @@ const server = http.createServer(async (req, res) => {
   const stat = fs.statSync(filePath);
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-  // Support Range requests for smooth MP3/MP4 streaming and seeking
-  if (req.headers.range && (ext === '.mp3' || ext === '.mp4')) {
+  // Support Range requests for smooth MP3/M4A/MP4 streaming and seeking
+  if (req.headers.range && (ext === '.mp3' || ext === '.m4a' || ext === '.mp4')) {
     const [startStr, endStr] = req.headers.range.replace(/bytes=/, '').split('-');
     const start = parseInt(startStr, 10);
     const end = endStr ? parseInt(endStr, 10) : stat.size - 1;

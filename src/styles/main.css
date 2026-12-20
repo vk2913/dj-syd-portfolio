@@ -596,7 +596,7 @@ img {
   text-overflow: ellipsis;
 }
 
-/* MY TRACKS (FLEX CAROUSEL) */
+/* MY TRACKS (LIQUID DRAG) */
 .tracks-section {
   background: radial-gradient(circle at 18% 25%, rgba(255, 89, 0, 0.14), #000000 58%);
 }
@@ -626,7 +626,7 @@ img {
 
 .tracks-carousel-wrap {
   width: 100%;
-  height: clamp(350px, 46vw, 460px);
+  height: clamp(310px, 44vw, 470px);
   position: relative;
 }
 

@@ -1,5 +1,3 @@
-import type { FlexCarouselItem } from '../components/FlexCarousel';
-
 export interface ReelItem {
   id: string;
   shortcode: string;
@@ -24,10 +22,16 @@ export interface ReelsApiResponse {
   reels: ReelItem[];
 }
 
-export interface TrackCardItem extends FlexCarouselItem {
+export interface TrackCardItem {
   id: string;
+  src: string;
+  alt: string;
+  title: string;
+  subtitle: string;
   audioSrc: string;
   durationLabel: string;
+  background?: string;
+  color?: string;
 }
 
 export const SYD_PROFILE = {
@@ -36,7 +40,7 @@ export const SYD_PROFILE = {
   displayName: 'SYD | DJ',
   handle: 'sydx.dj',
   igBio: 'Hustling until I make it one day 🧿',
-  followers: '260',
+  followers: '281',
   instagramUrl: 'https://www.instagram.com/sydx.dj/',
   instagramReelsUrl: 'https://www.instagram.com/sydx.dj/reels/',
   taglineLeft: 'Afro · Techno · Bollywood',
@@ -66,13 +70,26 @@ export function getWhatsAppBookingUrl(): string {
 
 export const MY_TRACKS: TrackCardItem[] = [
   {
+    id: 'rec-2026-12-20',
+    src: './media/tracks/syd-track-4.jpg',
+    alt: 'DJ SYD Live Mix ID Dec 20 cover',
+    title: 'Live Mix ID (Dec 20)',
+    subtitle: 'Afro · Techno · 02:03',
+    audioSrc: './media/tracks/rec-2026-12-20.m4a',
+    durationLabel: '02:03',
+    background: '#110804',
+    color: '#ff8b47',
+  },
+  {
     id: 'yeh-dil-deewana',
     src: './media/tracks/syd-track-1.jpg',
     alt: 'DJ SYD Yeh Dil Deewana Extended Remix cover',
-    title: 'Yeh Dil Deewana (Extended Remix)',
-    subtitle: 'Afro · Techno · 03:08',
+    title: 'Yeh Dil Deewana',
+    subtitle: 'Extended Remix · 03:08',
     audioSrc: './media/tracks/yeh-dil-deewana-remix.mp3',
     durationLabel: '03:08',
+    background: '#09090d',
+    color: '#ffffff',
   },
   {
     id: 'ilahi-simulation',
@@ -82,6 +99,8 @@ export const MY_TRACKS: TrackCardItem[] = [
     subtitle: 'Melodic · Club · 00:47',
     audioSrc: './media/tracks/ilahi-simulation-edit.mp3',
     durationLabel: '00:47',
+    background: '#140b06',
+    color: '#ffd1b3',
   },
   {
     id: 'maniac-saki-saki',
@@ -91,6 +110,8 @@ export const MY_TRACKS: TrackCardItem[] = [
     subtitle: 'Club Mashup · 01:22',
     audioSrc: './media/tracks/maniac-x-saki-saki.mp3',
     durationLabel: '01:22',
+    background: '#0a0c12',
+    color: '#f5f5f5',
   },
 ];
 
@@ -104,9 +125,23 @@ export const DEFAULT_REELS: ReelItem[] = [
     audioTitle: 'O Meri Laila × Dilruba Dilnasheen',
     caption: 'Melodic club mashup engineered for crowd singalongs.',
     timestamp: '2026-11-15T06:20:16.000Z',
-    views: '3,731',
+    views: '3,905',
     thumbnailUrl: './media/reels/DfuATCZTRo2.jpg',
     videoUrl: './media/reels/DfuATCZTRo2.mp4',
+    source: 'cached-mp4',
+  },
+  {
+    id: 'Dg-lXFpTZXO',
+    shortcode: 'Dg-lXFpTZXO',
+    permalink: 'https://www.instagram.com/sydx.dj/reel/Dg-lXFpTZXO/',
+    embedUrl: 'https://www.instagram.com/reel/Dg-lXFpTZXO/embed/',
+    title: 'Ilahi (Bollytech Simulation Remix)',
+    audioTitle: 'Ilahii Bollytech Remix',
+    caption: 'India’s favorite travel anthem “Ilahi” flipped into a global festival drop.',
+    timestamp: '2026-12-15T17:39:41.000Z',
+    views: '3,423',
+    thumbnailUrl: './media/reels/Dg-lXFpTZXO.jpg',
+    videoUrl: './media/reels/Dg-lXFpTZXO.mp4',
     source: 'cached-mp4',
   },
   {
@@ -118,7 +153,7 @@ export const DEFAULT_REELS: ReelItem[] = [
     audioTitle: 'Feel So Close × Tera Hone Laga Hoon',
     caption: 'High-energy live transition dropped right at peak hour.',
     timestamp: '2026-12-06T13:12:37.000Z',
-    views: '2,471',
+    views: '2,707',
     thumbnailUrl: './media/reels/Dgm7pm6v7LL.jpg',
     videoUrl: './media/reels/Dgm7pm6v7LL.mp4',
     source: 'cached-mp4',
@@ -132,7 +167,7 @@ export const DEFAULT_REELS: ReelItem[] = [
     audioTitle: 'Hamza Malik, Zain Zohaib • Alfaaz',
     caption: 'Live Pioneer controller flip with smooth vocal layering.',
     timestamp: '2026-11-04T10:14:28.000Z',
-    views: '1,782',
+    views: '1,930',
     thumbnailUrl: './media/reels/DfUNwkMTKYl.jpg',
     videoUrl: './media/reels/DfUNwkMTKYl.mp4',
     source: 'cached-mp4',
@@ -146,9 +181,23 @@ export const DEFAULT_REELS: ReelItem[] = [
     audioTitle: 'Perfect x O Rangrez (Mashup)',
     caption: 'Ed Sheeran × Shreya Ghoshal — soulful Hindi-English mashup edit.',
     timestamp: '2026-12-08T17:17:50.000Z',
-    views: '1,508',
+    views: '1,804',
     thumbnailUrl: './media/reels/Dgsg4tZPtT3.jpg',
     videoUrl: './media/reels/Dgsg4tZPtT3.mp4',
+    source: 'cached-mp4',
+  },
+  {
+    id: 'DhFjuPVzjmi',
+    shortcode: 'DhFjuPVzjmi',
+    permalink: 'https://www.instagram.com/sydx.dj/reel/DhFjuPVzjmi/',
+    embedUrl: 'https://www.instagram.com/reel/DhFjuPVzjmi/embed/',
+    title: 'Christmas & New Year Bookings Open',
+    audioTitle: 'Original audio',
+    caption: 'Bookings open for Christmas and New Year club nights & private sets.',
+    timestamp: '2026-12-18T10:43:25.000Z',
+    views: '1,308',
+    thumbnailUrl: './media/reels/DhFjuPVzjmi.jpg',
+    videoUrl: './media/reels/DhFjuPVzjmi.mp4',
     source: 'cached-mp4',
   },
 ];

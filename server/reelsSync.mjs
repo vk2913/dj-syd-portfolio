@@ -11,9 +11,24 @@ export const DEFAULT_REELS = [
     caption:
       'Laila Majnu × Dil Se mashup — melodic transition engineered for peak-night singalong sets.',
     timestamp: '2026-11-15T06:20:16.000Z',
-    views: '3,731',
+    views: '3,905',
     thumbnailUrl: './media/reels/DfuATCZTRo2.jpg',
     videoUrl: './media/reels/DfuATCZTRo2.mp4',
+    source: 'snapshot',
+  },
+  {
+    id: 'Dg-lXFpTZXO',
+    shortcode: 'Dg-lXFpTZXO',
+    permalink: 'https://www.instagram.com/sydx.dj/reel/Dg-lXFpTZXO/',
+    embedUrl: 'https://www.instagram.com/reel/Dg-lXFpTZXO/embed/',
+    title: 'Ilahi (Bollytech Simulation Remix)',
+    audioTitle: 'Ilahii Bollytech Remix',
+    caption:
+      'India’s favorite travel anthem “Ilahi” flipped into a global festival drop.',
+    timestamp: '2026-12-15T17:39:41.000Z',
+    views: '3,423',
+    thumbnailUrl: './media/reels/Dg-lXFpTZXO.jpg',
+    videoUrl: './media/reels/Dg-lXFpTZXO.mp4',
     source: 'snapshot',
   },
   {
@@ -26,7 +41,7 @@ export const DEFAULT_REELS = [
     caption:
       'You left too early — The DJ dropped the Tera Hone Laga Hoon × Feel So Close club flip right after.',
     timestamp: '2026-12-06T13:12:37.000Z',
-    views: '2,471',
+    views: '2,707',
     thumbnailUrl: './media/reels/Dgm7pm6v7LL.jpg',
     videoUrl: './media/reels/Dgm7pm6v7LL.mp4',
     source: 'snapshot',
@@ -41,7 +56,7 @@ export const DEFAULT_REELS = [
     caption:
       'Outdoor Pioneer DJ controller flip — smooth melodic build and live vocal layering.',
     timestamp: '2026-11-04T10:14:28.000Z',
-    views: '1,782',
+    views: '1,930',
     thumbnailUrl: './media/reels/DfUNwkMTKYl.jpg',
     videoUrl: './media/reels/DfUNwkMTKYl.mp4',
     source: 'snapshot',
@@ -56,9 +71,24 @@ export const DEFAULT_REELS = [
     caption:
       'Who came to your mind when you imagined this? Ed Sheeran × Shreya Ghoshal — soulful Hindi-English wedding mashup.',
     timestamp: '2026-12-08T17:17:50.000Z',
-    views: '1,508',
+    views: '1,804',
     thumbnailUrl: './media/reels/Dgsg4tZPtT3.jpg',
     videoUrl: './media/reels/Dgsg4tZPtT3.mp4',
+    source: 'snapshot',
+  },
+  {
+    id: 'DhFjuPVzjmi',
+    shortcode: 'DhFjuPVzjmi',
+    permalink: 'https://www.instagram.com/sydx.dj/reel/DhFjuPVzjmi/',
+    embedUrl: 'https://www.instagram.com/reel/DhFjuPVzjmi/embed/',
+    title: 'Christmas & New Year Bookings Open',
+    audioTitle: 'Original audio',
+    caption:
+      'Bookings open for Christmas and New Year club nights & private sets.',
+    timestamp: '2026-12-18T10:43:25.000Z',
+    views: '1,308',
+    thumbnailUrl: './media/reels/DhFjuPVzjmi.jpg',
+    videoUrl: './media/reels/DhFjuPVzjmi.mp4',
     source: 'snapshot',
   },
 ];
