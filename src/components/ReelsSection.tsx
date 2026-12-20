@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { DEFAULT_REELS, ReelItem, ReelsApiResponse, SYD_PROFILE } from '../data/portfolio';
+import { StarButton } from './ui/star-button';
 
 interface ReelsSectionProps {
   selectedReel: ReelItem | null;
@@ -118,15 +119,15 @@ export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: Ree
           </div>
         </div>
 
-        <a
+        <StarButton
           href={SYD_PROFILE.instagramReelsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="pill-btn pill-btn--orange"
+          variant="orange"
+          icon={<Instagram size={15} />}
         >
-          <Instagram size={15} />
           Follow @{SYD_PROFILE.handle}
-        </a>
+        </StarButton>
       </div>
 
       {/* Smooth 4-Col Desktop / Swipeable Mobile Carousel */}

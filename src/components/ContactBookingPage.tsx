@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Check, Download, ExternalLink, FileText, Instagram, Mail, MapPin, MessageCircle, Share2 } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Check, Download, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Share2 } from 'lucide-react';
 import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
-import { BpmWaveStrip } from './BpmWaveStrip';
+import { StarButton } from './ui/star-button';
 
 const ModelViewer = lazy(() => import('./ModelViewer'));
+const GhostFibers = lazy(() => import('./GhostFibers'));
 
 export function ContactBookingPage() {
   const whatsappUrl = getWhatsAppBookingUrl();
@@ -40,6 +41,19 @@ export function ContactBookingPage() {
   const isCoarsePointer =
     typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
 
+  const canRenderFibers = useMemo(() => {
+    try {
+      const nav = navigator as { deviceMemory?: number; connection?: { saveData?: boolean } };
+      if (nav.connection?.saveData || (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2)) {
+        return false;
+      }
+      const c = document.createElement('canvas');
+      return Boolean(c.getContext('webgl2'));
+    } catch {
+      return false;
+    }
+  }, []);
+
   useEffect(() => {
     const el = rigRef.current;
     if (!el) return;
@@ -58,6 +72,36 @@ export function ContactBookingPage() {
 
   return (
     <section id="contact" className="page-section contact-page">
+      {show3D && canRenderFibers && (
+        <div className="contact-bg-fibers" aria-hidden="true">
+          <Suspense fallback={null}>
+            <GhostFibers
+              glowColor="#ff5900"
+              lineColor="#ffd2ad"
+              secondaryColor="#7c1e00"
+              gradient="depth"
+              layers={2}
+              waves={1}
+              twist={1.2}
+              threads={isCoarsePointer ? 36 : 56}
+              fiberStyle="dots"
+              depthOfField={0.85}
+              speed={0.45}
+              flow={0.35}
+              brightness={0.95}
+              glow={0.78}
+              vignette={0.45}
+              grain={0.04}
+              hoverEffect="focus"
+              intro
+              mouseInteraction={!isCoarsePointer}
+              pulseOnClick={false}
+              dpr={isCoarsePointer ? 1.1 : 1.5}
+            />
+          </Suspense>
+        </div>
+      )}
+
       {/* Compact Intro + Mini Floating 3D FLX4 */}
       <div className="about-rig-grid">
         <div className="about-col">
@@ -134,40 +178,33 @@ export function ContactBookingPage() {
           </div>
 
           <div className="contact-cta-actions">
-            <a
+            <StarButton
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pill-btn pill-btn--orange pill-btn--lg"
+              variant="orange"
+              size="lg"
+              icon={<MessageCircle size={17} />}
             >
-              <MessageCircle size={17} />
               Book on WhatsApp
-            </a>
+            </StarButton>
             <div className="contact-utility-row">
-              <button
+              <StarButton
                 type="button"
-                className="pill-btn pill-btn--ghost"
+                variant="amber"
+                icon={copiedLink ? <Check size={15} /> : <Share2 size={15} />}
                 onClick={() => void handleShareEpk()}
               >
-                {copiedLink ? <Check size={14} /> : <Share2 size={14} />}
                 {copiedLink ? 'Link Copied' : 'Share Link'}
-              </button>
-              <a
+              </StarButton>
+              <StarButton
                 href="./media/syd-press.jpg"
                 download="DJ-SYD-Press-Photo.jpg"
-                className="pill-btn pill-btn--ghost"
+                variant="ghost"
+                icon={<Download size={15} />}
               >
-                <Download size={14} />
                 Press Photo
-              </a>
-              <a
-                href="./media/DJ-SYD-EPK.pdf"
-                download="DJ-SYD-EPK.pdf"
-                className="pill-btn pill-btn--ghost"
-              >
-                <FileText size={14} />
-                EPK PDF
-              </a>
+              </StarButton>
             </div>
           </div>
         </div>
@@ -217,8 +254,6 @@ export function ContactBookingPage() {
           </a>
         </div>
       </div>
-
-      <BpmWaveStrip />
     </section>
   );
 }

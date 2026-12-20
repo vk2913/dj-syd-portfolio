@@ -1,7 +1,8 @@
-import { MessageCircle, Pause, Play } from 'lucide-react';
+import { MessageCircle, Pause, Play, PlayCircle } from 'lucide-react';
 import { getWhatsAppBookingUrl, MY_TRACKS, SYD_PROFILE } from '../data/portfolio';
 import { AudioDeckController } from '../hooks/useAudioDeck';
 import { HeroGrainAtmosphere } from './HeroGrainAtmosphere';
+import { StarButton } from './ui/star-button';
 
 interface HeroProps {
   onWatchReels: () => void;
@@ -46,30 +47,31 @@ export function Hero({ onWatchReels, deck }: HeroProps) {
         <p className="hero-summary">{SYD_PROFILE.heroSummary}</p>
 
         <div className="hero-cta-group">
-          <button
+          <StarButton
             type="button"
-            className="pill-btn pill-btn--orange"
+            variant="orange"
+            icon={isLeadPlaying ? <Pause size={15} /> : <Play size={15} style={{ marginLeft: '1px' }} />}
             onClick={() => void deck.toggleTrackPlayback(leadTrack)}
           >
-            {isLeadPlaying ? <Pause size={15} /> : <Play size={15} style={{ marginLeft: '1px' }} />}
             {isLeadPlaying ? 'Pause Mix' : 'Play Mix'}
-          </button>
-          <button
+          </StarButton>
+          <StarButton
             type="button"
-            className="pill-btn pill-btn--ghost"
+            variant="ghost"
+            icon={<PlayCircle size={15} />}
             onClick={onWatchReels}
           >
             Watch Reels
-          </button>
-          <a
+          </StarButton>
+          <StarButton
             href={getWhatsAppBookingUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="pill-btn pill-btn--light"
+            variant="light"
+            icon={<MessageCircle size={15} />}
           >
-            <MessageCircle size={15} />
             Book on WhatsApp
-          </a>
+          </StarButton>
         </div>
       </div>
     </section>

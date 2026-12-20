@@ -747,10 +747,25 @@ img {
 
 /* ABOUT + COMPACT 3D FLX4 + CONTACT */
 .contact-page {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, #000000 0%, #050505 56%, #451500 84%, #b33d00 100%);
 }
 
+.contact-bg-fibers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 18%, #000000 50%, rgba(0, 0, 0, 0.85) 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 18%, #000000 50%, rgba(0, 0, 0, 0.85) 100%);
+}
+
 .about-rig-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
   gap: clamp(24px, 4vw, 48px);
@@ -822,6 +837,8 @@ img {
 }
 
 .contact-cards-section {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -930,33 +947,129 @@ img {
   flex-shrink: 0;
 }
 
-/* STEADY 124 BPM MUSICAL WAVE AT END OF PORTFOLIO */
-.bpm-wave-band {
+/* STAR BUTTON (Amber / Ember Burst Kinetic Pill) */
+.star-btn {
   position: relative;
-  width: 100%;
-  height: clamp(72px, 9vw, 108px);
-  margin-top: clamp(28px, 4vw, 44px);
-  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid #f59e0b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   overflow: hidden;
-  border: 1px solid rgba(255, 119, 28, 0.22);
-  background: linear-gradient(180deg, rgba(10, 8, 8, 0.35), rgba(179, 61, 0, 0.22));
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.bpm-wave-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
+.star-btn:active {
+  transform: scale(0.92);
 }
 
-.bpm-wave-label {
-  position: absolute;
-  right: 12px;
-  top: 10px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: rgba(255, 200, 165, 0.72);
+.star-btn--lg {
+  padding: 13px 26px;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.star-btn--orange {
+  background: #ff5900;
+  border-color: #ff771c;
+  color: #000000;
+}
+
+.star-btn--amber {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+.star-btn--light {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #000000;
+}
+
+.star-btn--ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-strong);
+  color: #ffffff;
+}
+
+.star-btn__burst {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  color: #ff5900;
   pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.star-btn--orange .star-btn__burst {
+  color: #ffffff;
+}
+
+.star-btn--amber .star-btn__burst,
+.star-btn--ghost .star-btn__burst,
+.star-btn--light .star-btn__burst {
+  color: #ff5900;
+}
+
+.star-btn__label {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.star-btn__icon {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+@media (hover: hover) {
+  .star-btn:hover {
+    border-color: #ff771c;
+    box-shadow: 0 8px 26px rgba(255, 89, 0, 0.35);
+  }
+
+  .star-btn:hover .star-btn__burst {
+    opacity: 1;
+    transform: translateX(18px) scale(16);
+  }
+
+  .star-btn:hover .star-btn__label {
+    transform: translateX(6px);
+  }
+
+  .star-btn:hover .star-btn__icon {
+    transform: scale(1.12) rotate(-6deg);
+  }
+
+  .star-btn--amber:hover,
+  .star-btn--ghost:hover,
+  .star-btn--light:hover {
+    color: #ffffff;
+  }
+
+  .star-btn--orange:hover {
+    color: #000000;
+  }
 }
 
 .site-footer {
@@ -1162,7 +1275,8 @@ img {
     width: 100%;
   }
 
-  .hero-cta-group .pill-btn {
+  .hero-cta-group .pill-btn,
+  .hero-cta-group .star-btn {
     flex: 1 1 auto;
     min-width: 132px;
   }
@@ -1173,7 +1287,8 @@ img {
     width: auto;
   }
 
-  .contact-cta-actions .pill-btn--lg {
+  .contact-cta-actions .pill-btn--lg,
+  .contact-cta-actions .star-btn--lg {
     width: 100%;
   }
 
@@ -1181,7 +1296,8 @@ img {
     width: 100%;
   }
 
-  .contact-utility-row .pill-btn {
+  .contact-utility-row .pill-btn,
+  .contact-utility-row .star-btn {
     flex: 1;
   }
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
+import { StarButton } from './ui/star-button';
 
 interface NavbarProps {
   onNavigate: (id: string) => void;
@@ -49,15 +50,15 @@ export function Navbar({ onNavigate }: NavbarProps) {
         </button>
 
         <div className="header-actions">
-          <a
+          <StarButton
             href={getWhatsAppBookingUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="pill-btn pill-btn--light"
+            variant="light"
+            icon={<MessageCircle size={14} />}
           >
-            <MessageCircle size={14} />
             Book Now
-          </a>
+          </StarButton>
         </div>
       </header>
 
