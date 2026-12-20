@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Download, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Share2 } from 'lucide-react';
+import { Check, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Share2 } from 'lucide-react';
 import { getWhatsAppBookingUrl, SYD_PROFILE } from '../data/portfolio';
 import { StarButton } from './ui/star-button';
 
@@ -138,7 +138,7 @@ export function ContactBookingPage() {
           {show3D && (
             <Suspense fallback={null}>
               <ModelViewer
-                url="./media/flx4/ddj-flx4.glb"
+                url="./media/flx4/ddj-flx4.glb?v=orig"
                 width="100%"
                 height="100%"
                 environment="none"
@@ -196,14 +196,6 @@ export function ContactBookingPage() {
                 onClick={() => void handleShareEpk()}
               >
                 {copiedLink ? 'Link Copied' : 'Share Link'}
-              </StarButton>
-              <StarButton
-                href="./media/syd-press.jpg"
-                download="DJ-SYD-Press-Photo.jpg"
-                variant="ghost"
-                icon={<Download size={15} />}
-              >
-                Press Photo
               </StarButton>
             </div>
           </div>

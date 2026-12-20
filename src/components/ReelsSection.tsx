@@ -99,7 +99,7 @@ export function ReelsSection({ selectedReel, onSelectReel, onWillPlayReel }: Ree
         <div className="ig-profile-left">
           <div className="ig-avatar-ring">
             <img
-              src="./media/syd-hero.jpg"
+              src="./media/syd-hero.jpg?v=orig"
               alt="DJ SYD profile"
               width={64}
               height={64}

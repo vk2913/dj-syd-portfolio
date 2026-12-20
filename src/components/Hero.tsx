@@ -19,7 +19,7 @@ export function Hero({ onWatchReels, deck }: HeroProps) {
 
       <div className="hero-bg-wrap">
         <img
-          src="./media/syd-hero.jpg"
+          src="./media/syd-hero.jpg?v=orig"
           alt="DJ SYD studio portrait"
           width={1344}
           height={756}
